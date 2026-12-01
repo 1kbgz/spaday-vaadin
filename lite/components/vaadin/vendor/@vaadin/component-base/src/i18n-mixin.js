@@ -1,1 +1,1 @@
-import{a}from"../../../chunks/chunk-2NGXB76E.js";import"../../../chunks/chunk-52MJQI5G.js";export{a as I18nMixin};
+import{a}from"../../../chunks/chunk-RHPUSLAY.js";import"../../../chunks/chunk-H4YZMN43.js";export{a as I18nMixin};

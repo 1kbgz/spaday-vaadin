@@ -1,1 +1,1 @@
-import{a}from"../../../chunks/chunk-SDJ2MLCO.js";import"../../../chunks/chunk-WLCZQ5IR.js";import"../../../chunks/chunk-QEJWGR4C.js";import"../../../chunks/chunk-OT7FYFRS.js";import"../../../chunks/chunk-PC5H2I23.js";import"../../../chunks/chunk-VB4ZZCA2.js";export{a as LabelController};
+import{a}from"../../../chunks/chunk-Q4S6S547.js";import"../../../chunks/chunk-BNXSBQ4C.js";import"../../../chunks/chunk-4ZTLHX6F.js";import"../../../chunks/chunk-YIONIRQJ.js";import"../../../chunks/chunk-MJZPADWQ.js";import"../../../chunks/chunk-G6KID2MI.js";export{a as LabelController};

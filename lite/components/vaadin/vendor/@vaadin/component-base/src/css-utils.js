@@ -1,1 +1,1 @@
-import{a,b}from"../../../chunks/chunk-CLBFPUFT.js";export{b as addGlobalStyles,a as registerCSSProperty};
+import{a,b}from"../../../chunks/chunk-DLPLNEDF.js";export{b as addGlobalStyles,a as registerCSSProperty};

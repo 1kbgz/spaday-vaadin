@@ -1,1 +1,1 @@
-import{a}from"../../../chunks/chunk-BXPG32LT.js";import"../../../chunks/chunk-2RQU7YM5.js";import"../../../chunks/chunk-FAAUYL2O.js";export{a as DialogResizableMixin};
+import{a}from"../../../chunks/chunk-FYT26TR4.js";import"../../../chunks/chunk-W4I32CEP.js";import"../../../chunks/chunk-X4PTF33L.js";export{a as DialogResizableMixin};

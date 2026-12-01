@@ -1,1 +1,1 @@
-import{a}from"../../../chunks/chunk-5UUCYY64.js";export{a as createArrayDataProvider};
+import{a}from"../../../chunks/chunk-LIWPLEIN.js";export{a as createArrayDataProvider};

@@ -1,1 +1,1 @@
-import{a}from"../../../../chunks/chunk-Q7PELE2Q.js";import"../../../../chunks/chunk-I6JEQ2GA.js";import"../../../../chunks/chunk-CLBFPUFT.js";import"../../../../chunks/chunk-V3TG64QR.js";export{a as tabsStyles};
+import{a}from"../../../../chunks/chunk-D6OKOV7X.js";import"../../../../chunks/chunk-JZPSEINA.js";import"../../../../chunks/chunk-DLPLNEDF.js";import"../../../../chunks/chunk-V3TG64QR.js";export{a as tabsStyles};

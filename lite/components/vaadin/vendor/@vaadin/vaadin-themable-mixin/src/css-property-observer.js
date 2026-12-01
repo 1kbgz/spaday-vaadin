@@ -1,1 +1,1 @@
-import{a}from"../../../chunks/chunk-UYHJDNGE.js";export{a as CSSPropertyObserver};
+import{a}from"../../../chunks/chunk-PGWOHCDC.js";export{a as CSSPropertyObserver};

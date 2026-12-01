@@ -1,1 +1,1 @@
-import{a}from"../../../chunks/chunk-ULRENQO4.js";export{a as ResizeMixin};
+import{a}from"../../../chunks/chunk-5XNRBU7B.js";export{a as ResizeMixin};
