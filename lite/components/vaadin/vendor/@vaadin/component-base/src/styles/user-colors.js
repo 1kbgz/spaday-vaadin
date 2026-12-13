@@ -1,4 +1,4 @@
-import{b as r}from"../../../../chunks/chunk-L3OKBVKX.js";import{c as a}from"../../../../chunks/chunk-V3TG64QR.js";r("vaadin-base-user-colors",a`
+import{b as r}from"../../../../chunks/chunk-OU3P532D.js";import{c as a}from"../../../../chunks/chunk-V3TG64QR.js";r("vaadin-base-user-colors",a`
     @layer vaadin.base {
       html {
         --_color-count: 10;

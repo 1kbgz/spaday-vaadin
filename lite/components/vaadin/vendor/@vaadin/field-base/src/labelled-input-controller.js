@@ -1,1 +1,1 @@
-import{a}from"../../../chunks/chunk-XZRXBGJT.js";export{a as LabelledInputController};
+import{a}from"../../../chunks/chunk-7Z6I6T5W.js";export{a as LabelledInputController};

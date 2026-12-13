@@ -1,1 +1,1 @@
-import{a}from"../../../../chunks/chunk-SBBJPIKF.js";import"../../../../chunks/chunk-V3TG64QR.js";export{a as screenReaderOnly};
+import{a}from"../../../../chunks/chunk-SNK546SO.js";import"../../../../chunks/chunk-V3TG64QR.js";export{a as screenReaderOnly};

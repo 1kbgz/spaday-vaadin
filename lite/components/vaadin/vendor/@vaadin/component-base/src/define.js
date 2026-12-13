@@ -1,1 +1,1 @@
-import{a}from"../../../chunks/chunk-N7G7UUV5.js";export{a as defineCustomElement};
+import{a}from"../../../chunks/chunk-7YUDGJCN.js";export{a as defineCustomElement};

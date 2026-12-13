@@ -1,1 +1,1 @@
-import{a}from"../../../chunks/chunk-Q5K74KFV.js";import"../../../chunks/chunk-4ARDTLOV.js";export{a as DialogOverflowController};
+import{a}from"../../../chunks/chunk-P2WL5FPY.js";import"../../../chunks/chunk-ERCYBSHV.js";export{a as DialogOverflowController};
