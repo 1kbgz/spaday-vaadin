@@ -29,7 +29,7 @@ serve(page, packages=["vaadin"], store={"state": "pending"})
 ```
 
 A curated core of Vaadin's free components — button, checkbox, combo box, date picker, dialog, grid
-and its columns, notification, select, tabs and text field, 20 elements in all — has typed classes
+and its columns, notification, select, tabs and text field, 22 elements in all — has typed classes
 generated from their Custom Elements Manifests, so props, events and slots are checked when you
 author the tree. Array properties such as a grid's `items` are keyword arguments too, set on the
 element as properties. Installing the package does not inject assets; select it with
@@ -59,7 +59,7 @@ because this package's curated subset contains `vaadin-text-field` only.
 ## Browser examples
 
 - [Fulfillment desk](https://1kbgz.github.io/spaday-vaadin/lite/) — complete interactive example, with Python running in Pyodide.
-- [Component gallery](https://1kbgz.github.io/spaday-vaadin/lite/?example=gallery) — the current curated 20-wrapper subset and its Python source.
+- [Component gallery](https://1kbgz.github.io/spaday-vaadin/lite/?example=gallery) — the current curated 22-wrapper subset and its Python source.
 
 ## Run the local example
 

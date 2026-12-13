@@ -24,6 +24,8 @@ __all__ = [
     "VaadinGridTreeToggle",
     "VaadinNotification",
     "VaadinSelect",
+    "VaadinSelectItem",
+    "VaadinSelectListBox",
     "VaadinTab",
     "VaadinTabs",
     "VaadinTextField",
@@ -46,13 +48,7 @@ class VaadinButton(Component):
                 default=None,
                 description="When disabled, the button is rendered as \"dimmed\".\n\nBy default, disabled buttons are not focusable and don't react to hover.\nAs a result, they are hidden from assistive technologies, and it's not\npossible to show a tooltip to explain why they are disabled. This can\nbe addressed by enabling the feature flag `accessibleDisabledButtons`,\nwhich makes disabled buttons focusable and hoverable, while still\npreventing them from being activated:\n\n```js\n// Set before any button is attached to the DOM.\nwindow.Vaadin.featureFlags.accessibleDisabledButtons = true\n```",
             ),
-            PropertySchema(
-                name="theme",
-                kind="string",
-                choices=(),
-                default=None,
-                description="Space-separated theme variants, such as `primary` or `small`, which the element propagates to its parts.",
-            ),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
         ),
         events=(),
         slots=(),
@@ -87,18 +83,25 @@ class VaadinCheckbox(Component):
         summary='`<vaadin-checkbox>` is an input field representing a binary choice.\n\n```html\n<vaadin-checkbox label="I accept the terms and conditions"></vaadin-checkbox>\n```\n\n### Styling\n\nThe following shadow DOM parts are available for styling:\n\nPart name            | Description\n---------------------|-------------\n`checkbox`           | The element representing a stylable custom checkbox\n`label`              | The slotted label element wrapper\n`helper-text`        | The slotted helper text element wrapper\n`error-message`      | The slotted error message element wrapper\n`required-indicator` | The `required` state indicator element\n\nThe following state attributes are available for styling:\n\nAttribute            | Description\n---------------------|-------------\n`active`             | Set when the checkbox is activated with mouse, touch or the keyboard.\n`checked`            | Set when the checkbox is checked.\n`disabled`           | Set when the checkbox is disabled.\n`readonly`           | Set when the checkbox is readonly.\n`focus-ring`         | Set when the checkbox is focused using the keyboard.\n`focused`            | Set when the checkbox is focused.\n`indeterminate`      | Set when the checkbox is in the indeterminate state.\n`invalid`            | Set when the checkbox is invalid.\n`has-label`          | Set when the checkbox has a label.\n`has-helper`         | Set when the checkbox has helper text.\n`has-error-message`  | Set when the checkbox has an error message.\n`has-tooltip`        | Set when the checkbox has a slotted tooltip.\n\nThe following custom CSS properties are available for styling:\n\nCustom CSS property                                |\n:--------------------------------------------------|\n| `--vaadin-checkbox-background`                   |\n| `--vaadin-checkbox-border-color`                 |\n| `--vaadin-checkbox-border-radius`                |\n| `--vaadin-checkbox-border-width`                 |\n| `--vaadin-checkbox-gap`                          |\n| `--vaadin-checkbox-label-color`                  |\n| `--vaadin-checkbox-label-font-size`              |\n| `--vaadin-checkbox-label-font-weight`            |\n| `--vaadin-checkbox-label-line-height`            |\n| `--vaadin-checkbox-marker-color`                 |\n| `--vaadin-checkbox-marker-size`                  |\n| `--vaadin-checkbox-size`                         |\n| `--vaadin-input-field-error-color`               |\n| `--vaadin-input-field-error-font-size`           |\n| `--vaadin-input-field-error-font-weight`         |\n| `--vaadin-input-field-error-line-height`         |\n| `--vaadin-input-field-helper-color`              |\n| `--vaadin-input-field-helper-font-size`          |\n| `--vaadin-input-field-helper-font-weight`        |\n| `--vaadin-input-field-helper-line-height`        |\n| `--vaadin-input-field-required-indicator`        |\n| `--vaadin-input-field-required-indicator-color`  |\n\nSee [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.',
         props=(
             PropertySchema(
+                name="accessible-description-ref",
+                kind="string",
+                choices=(),
+                default=None,
+                description="A space-separated list of IDs referencing the elements that\ndescribe the component for screen reader users. The referenced\nelements are announced in addition to the helper text and\nthe error message.",
+            ),
+            PropertySchema(
                 name="accessible-name",
                 kind="string",
                 choices=(),
                 default=None,
-                description="String used to label the component to screen reader users.",
+                description="String used to label the component for screen reader users.",
             ),
             PropertySchema(
                 name="accessible-name-ref",
                 kind="string",
                 choices=(),
                 default=None,
-                description="Id of the element used as label of the component to screen reader users.",
+                description="A space-separated list of IDs referencing the elements that\nlabel the component for screen reader users.",
             ),
             PropertySchema(
                 name="autofocus",
@@ -118,7 +121,7 @@ class VaadinCheckbox(Component):
                 kind="boolean",
                 choices=(),
                 default=None,
-                description="True if the checkbox is in the indeterminate state which means\nit is not possible to say whether it is checked or unchecked.\nThe state is reset once the user switches the checkbox by hand.\n\nhttps://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox#Indeterminate_state_checkboxes",
+                description="True if the checkbox is in the indeterminate state which means\nit is not possible to say whether it is checked or unchecked.\nThe state is reset once the user switches the checkbox by hand.\n\nhttps://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox#indeterminate_state_checkboxes",
             ),
             PropertySchema(name="invalid", kind="boolean", choices=(), default=None, description="Set to true when the field is invalid."),
             PropertySchema(
@@ -135,23 +138,19 @@ class VaadinCheckbox(Component):
                 default=None,
                 description="Set to true to enable manual validation mode. This mode disables automatic\nconstraint validation, allowing you to control the validation process yourself.\nYou can still trigger constraint validation manually with the `validate()` method\nor use `checkValidity()` to assess the component's validity without affecting\nthe invalid state. In manual validation mode, you can also manipulate\nthe `invalid` property directly through your application logic without conflicts\nwith the component's internal validation.",
             ),
-            PropertySchema(name="name", kind="string", choices=(), default=None, description="The name of the checkbox."),
+            PropertySchema(
+                name="name", kind="string", choices=(), default=None, description="The name of the control, which is submitted with the form data."
+            ),
             PropertySchema(
                 name="readonly",
                 kind="boolean",
                 choices=(),
                 default=None,
-                description="When true, the user cannot modify the value of the checkbox.\nThe difference between `disabled` and `readonly` is that the\nread-only checkbox remains focusable, is announced by screen\nreaders and its value can be submitted as part of the form.",
+                description="When true, the user cannot modify the value of the control.\nThe difference between `disabled` and `readonly` is that the\nread-only element remains focusable, is announced by screen\nreaders and its value can be submitted as part of the form.",
             ),
             PropertySchema(name="required", kind="boolean", choices=(), default=None, description="Specifies that the user must fill in a value."),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
             PropertySchema(name="value", kind="string", choices=(), default=None, description="The value of the field."),
-            PropertySchema(
-                name="theme",
-                kind="string",
-                choices=(),
-                default=None,
-                description="Space-separated theme variants, such as `primary` or `small`, which the element propagates to its parts.",
-            ),
         ),
         events=("change", "checked-changed", "indeterminate-changed", "invalid-changed", "validated"),
         slots=(),
@@ -161,6 +160,7 @@ class VaadinCheckbox(Component):
         self,
         *children: Child,
         key: str | None = None,
+        accessible_description_ref: str | None = None,
         accessible_name: str | None = None,
         accessible_name_ref: str | None = None,
         autofocus: bool | None = None,
@@ -175,14 +175,15 @@ class VaadinCheckbox(Component):
         name: str | None = None,
         readonly: bool | None = None,
         required: bool | None = None,
-        value: str | None = None,
         theme: str | None = None,
+        value: str | None = None,
         **props: Any,
     ) -> None:
         super().__init__(
             *children,
             key=key,
             props={
+                "accessible-description-ref": accessible_description_ref,
                 "accessible-name": accessible_name,
                 "accessible-name-ref": accessible_name_ref,
                 "autofocus": autofocus,
@@ -197,8 +198,8 @@ class VaadinCheckbox(Component):
                 "name": name,
                 "readonly": readonly,
                 "required": required,
-                "value": value,
                 "theme": theme,
+                "value": value,
             },
             **props,
         )
@@ -214,18 +215,25 @@ class VaadinComboBox(Component):
         summary="`<vaadin-combo-box>` is a web component for choosing a value from a filterable list of options\npresented in a dropdown overlay. The options can be provided as a list of strings or objects\nby setting [`items`](#/elements/vaadin-combo-box#property-items) property on the element.\n\n```html\n<vaadin-combo-box id=\"combo-box\"></vaadin-combo-box>\n```\n\n```js\ndocument.querySelector('#combo-box').items = ['apple', 'orange', 'banana'];\n```\n\nWhen the selected `value` is changed, a `value-changed` event is triggered.\n\n### Item rendering\n\nTo customize the content of the `<vaadin-combo-box-item>` elements placed in the dropdown, use\n[`renderer`](#/elements/vaadin-combo-box#property-renderer) property which accepts a function.\nThe renderer function is called with `root`, `comboBox`, and `model` as arguments.\n\nGenerate DOM content by using `model` object properties if needed, and append it to the `root`\nelement. The `comboBox` reference is provided to access the combo-box element state. Do not\nset combo-box properties in a `renderer` function.\n\n```js\nconst comboBox = document.querySelector('#combo-box');\ncomboBox.items = [{'label': 'Hydrogen', 'value': 'H'}];\ncomboBox.renderer = (root, comboBox, model) => {\n  const item = model.item;\n  root.innerHTML = `${model.index}: ${item.label} <b>${item.value}</b>`;\n};\n```\n\nRenderer is called on the opening of the combo-box and each time the related model is updated.\nBefore creating new content, it is recommended to check if there is already an existing DOM\nelement in `root` from a previous renderer call for reusing it. Even though combo-box uses\ninfinite scrolling, reducing DOM operations might improve performance.\n\nThe following properties are available in the `model` argument:\n\nProperty   | Type             | Description\n-----------|------------------|-------------\n`index`    | Number           | Index of the item in the `items` array\n`item`     | String or Object | The item reference\n`selected` | Boolean          | True when item is selected\n`focused`  | Boolean          | True when item is focused\n\n### Lazy Loading with Function Data Provider\n\nIn addition to assigning an array to the items property, you can alternatively use the\n[`dataProvider`](#/elements/vaadin-combo-box#property-dataProvider) function property.\nThe `<vaadin-combo-box>` calls this function lazily, only when it needs more data\nto be displayed.\n\n__Note that when using function data providers, the total number of items\nneeds to be set manually. The total number of items can be returned\nin the second argument of the data provider callback:__\n\n```js\ncomboBox.dataProvider = async (params, callback) => {\n  const API = 'https://demo.vaadin.com/demo-data/1.0/filtered-countries';\n  const { filter, page, pageSize } = params;\n  const index = page * pageSize;\n\n  const res = await fetch(`${API}?index=${index}&count=${pageSize}&filter=${filter}`);\n  if (res.ok) {\n    const { result, size } = await res.json();\n    callback(result, size);\n  }\n};\n```\n\n### Styling\n\nThe following shadow DOM parts are available for styling:\n\nPart name            | Description\n---------------------|----------------\n`label`              | The label element\n`input-field`        | The element that wraps prefix, value and buttons\n`field-button`       | Set on both clear and toggle buttons\n`clear-button`       | The clear button\n`error-message`      | The error message element\n`helper-text`        | The helper text element wrapper\n`required-indicator` | The `required` state indicator element\n`toggle-button`      | The toggle button\n`overlay`            | The overlay container\n`content`            | The overlay content\n`loader`             | The loading indicator shown while loading items\n\nThe following state attributes are available for styling:\n\nAttribute            | Description\n---------------------|---------------------------------\n`disabled`           | Set when the element is disabled\n`has-value`          | Set when the element has a value\n`has-label`          | Set when the element has a label\n`has-helper`         | Set when the element has helper text or slot\n`has-error-message`  | Set when the element has an error message\n`has-tooltip`        | Set when the element has a slotted tooltip\n`invalid`            | Set when the element is invalid\n`focused`            | Set when the element is focused\n`focus-ring`         | Set when the element is keyboard focused\n`readonly`           | Set when the element is readonly\n`opened`             | Set when the overlay is opened\n`loading`            | Set when loading items from the data provider\n\nThe following custom CSS properties are available for styling:\n\nCustom CSS property                                |\n:--------------------------------------------------|\n| `--vaadin-combo-box-overlay-max-height`          |\n| `--vaadin-combo-box-overlay-width`               |\n| `--vaadin-field-default-width`                   |\n| `--vaadin-input-field-background`                |\n| `--vaadin-input-field-border-color`              |\n| `--vaadin-input-field-border-radius`             |\n| `--vaadin-input-field-border-width`              |\n| `--vaadin-input-field-bottom-end-radius`         |\n| `--vaadin-input-field-bottom-start-radius`       |\n| `--vaadin-input-field-button-text-color`         |\n| `--vaadin-input-field-container-gap`             |\n| `--vaadin-input-field-disabled-background`       |\n| `--vaadin-input-field-disabled-text-color`       |\n| `--vaadin-input-field-error-color`               |\n| `--vaadin-input-field-error-font-size`           |\n| `--vaadin-input-field-error-font-weight`         |\n| `--vaadin-input-field-error-line-height`         |\n| `--vaadin-input-field-gap`                       |\n| `--vaadin-input-field-helper-color`              |\n| `--vaadin-input-field-helper-font-size`          |\n| `--vaadin-input-field-helper-font-weight`        |\n| `--vaadin-input-field-helper-line-height`        |\n| `--vaadin-input-field-label-color`               |\n| `--vaadin-input-field-label-font-size`           |\n| `--vaadin-input-field-label-font-weight`         |\n| `--vaadin-input-field-label-line-height`         |\n| `--vaadin-input-field-padding`                   |\n| `--vaadin-input-field-placeholder-color`         |\n| `--vaadin-input-field-required-indicator`        |\n| `--vaadin-input-field-required-indicator-color`  |\n| `--vaadin-input-field-top-end-radius`            |\n| `--vaadin-input-field-top-start-radius`          |\n| `--vaadin-input-field-value-color`               |\n| `--vaadin-input-field-value-font-size`           |\n| `--vaadin-input-field-value-font-weight`         |\n| `--vaadin-input-field-value-line-height`         |\n| `--vaadin-item-overlay-padding`                  |\n\n### Internal components\n\nIn addition to `<vaadin-combo-box>` itself, the following internal\ncomponents are themable:\n\n- `<vaadin-combo-box-item>` - has the same API as [`<vaadin-item>`](#/elements/vaadin-item).\n\nSee [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.",
         props=(
             PropertySchema(
+                name="accessible-description-ref",
+                kind="string",
+                choices=(),
+                default=None,
+                description="A space-separated list of IDs referencing the elements that\ndescribe the component for screen reader users. The referenced\nelements are announced in addition to the helper text and\nthe error message.",
+            ),
+            PropertySchema(
                 name="accessible-name",
                 kind="string",
                 choices=(),
                 default=None,
-                description="String used to label the component to screen reader users.",
+                description="String used to label the component for screen reader users.",
             ),
             PropertySchema(
                 name="accessible-name-ref",
                 kind="string",
                 choices=(),
                 default=None,
-                description="Id of the element used as label of the component to screen reader users.",
+                description="A space-separated list of IDs referencing the elements that\nlabel the component for screen reader users.",
             ),
             PropertySchema(
                 name="allow-custom-value",
@@ -291,7 +299,7 @@ class VaadinComboBox(Component):
                 kind="string",
                 choices=(),
                 default=None,
-                description="Path for the id of the item. If `items` is an array of objects,\nthe `itemIdPath` is used to compare and identify the same item\nin `selectedItem` and `filteredItems` (items given by the\n`dataProvider` callback).",
+                description="Path for the id of the item. If `items` is an array of objects,\nthe `itemIdPath` is used to compare and identify the same item\nin the selection and in `filteredItems` (items given by the\n`dataProvider` callback).",
             ),
             PropertySchema(
                 name="item-label-path",
@@ -334,6 +342,13 @@ class VaadinComboBox(Component):
                 name="page-size", kind="number", choices=(), default=None, description="Number of items fetched at a time from the dataprovider."
             ),
             PropertySchema(
+                name="partial-match-mode",
+                kind="string",
+                choices=(),
+                default=None,
+                description="Controls which item is automatically set to be selected, for\nexample on Enter, when the typed filter only partially matches\nits label. The item that will be selected is highlighted in the\ndropdown while typing:\n\n- `none` (default): an item is automatically set to be selected only when the filter matches its label exactly.\n- `first-match`: the first item in the filtered results is automatically set to be selected.\n- `only-match`: the item is automatically set to be selected when filtering narrows the results to a single item.\n\nIn general, an exact match is always set to be selected and takes\nprecedence over partial matches, regardless of the mode.\n\nA partial match is only applied while the dropdown is open. For\nexample, when auto-open is disabled with `autoOpenDisabled`, typing\ndoes not highlight a match or set it to be selected until the\ndropdown is opened.\n\nThis feature cannot be used together with custom values, because a\npartial match is also a valid custom value. A partial match is not\napplied when custom values are allowed with `allowCustomValue`.",
+            ),
+            PropertySchema(
                 name="pattern",
                 kind="string",
                 choices=(),
@@ -364,6 +379,7 @@ class VaadinComboBox(Component):
                 description="The selected item from the `items` array.",
             ),
             PropertySchema(name="size", kind="number", choices=(), default=None, description="Total number of items."),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
             PropertySchema(
                 name="title",
                 kind="string",
@@ -372,13 +388,6 @@ class VaadinComboBox(Component):
                 description="The text usually displayed in a tooltip popup when the mouse is over the field.",
             ),
             PropertySchema(name="value", kind="string", choices=(), default=None, description="The value of the field."),
-            PropertySchema(
-                name="theme",
-                kind="string",
-                choices=(),
-                default=None,
-                description="Space-separated theme variants, such as `primary` or `small`, which the element propagates to its parts.",
-            ),
         ),
         fields=(
             PropertySchema(
@@ -433,6 +442,7 @@ class VaadinComboBox(Component):
         self,
         *children: Child,
         key: str | None = None,
+        accessible_description_ref: str | None = None,
         accessible_name: str | None = None,
         accessible_name_ref: str | None = None,
         allow_custom_value: bool | None = None,
@@ -456,6 +466,7 @@ class VaadinComboBox(Component):
         name: str | None = None,
         opened: bool | None = None,
         page_size: float | None = None,
+        partial_match_mode: str | None = None,
         pattern: str | None = None,
         placeholder: str | None = None,
         readonly: bool | None = None,
@@ -463,15 +474,16 @@ class VaadinComboBox(Component):
         required: bool | None = None,
         selected_item: Any = None,
         size: float | None = None,
+        theme: str | None = None,
         title: str | None = None,
         value: str | None = None,
-        theme: str | None = None,
         **props: Any,
     ) -> None:
         super().__init__(
             *children,
             key=key,
             props={
+                "accessible-description-ref": accessible_description_ref,
                 "accessible-name": accessible_name,
                 "accessible-name-ref": accessible_name_ref,
                 "allow-custom-value": allow_custom_value,
@@ -495,6 +507,7 @@ class VaadinComboBox(Component):
                 "name": name,
                 "opened": opened,
                 "page-size": page_size,
+                "partial-match-mode": partial_match_mode,
                 "pattern": pattern,
                 "placeholder": placeholder,
                 "readonly": readonly,
@@ -502,36 +515,43 @@ class VaadinComboBox(Component):
                 "required": required,
                 "selected-item": selected_item,
                 "size": size,
+                "theme": theme,
                 "title": title,
                 "value": value,
-                "theme": theme,
             },
             **props,
         )
 
 
 class VaadinDatePicker(Component):
-    """`<vaadin-date-picker>` is an input field that allows to enter a date by typing or by selecting from a calendar overlay. ```html <vaadin-date-picker label="Birthday"></vaadin-date-picker> ``` ```js datePicker.value = '2016-03-02'; ``` When the selected `value` is changed, a `value-changed` event is triggered. ### Styling The following shadow DOM parts are available for styling: Part name | Description ---------------------|---------------- `label` | The label element `input-field` | The element that wraps prefix, value and buttons `field-button` | Set on both clear and toggle buttons `clear-button` | The clear button `error-message` | The error message element `helper-text` | The helper text element wrapper `required-indicator` | The `required` state indicator element `toggle-button` | The toggle button `backdrop` | Backdrop of the overlay `overlay` | The overlay container `content` | The overlay content The following state attributes are available for styling: Attribute | Description ---------------------|--------------------------------- `disabled` | Set when the element is disabled `has-value` | Set when the element has a value `has-label` | Set when the element has a label `has-helper` | Set when the element has helper text or slot `has-error-message` | Set when the element has an error message `has-tooltip` | Set when the element has a slotted tooltip `invalid` | Set when the element is invalid `focused` | Set when the element is focused `focus-ring` | Set when the element is keyboard focused `readonly` | Set when the element is readonly `opened` | Set when the overlay is opened `week-numbers` | Set when week numbers are shown in the calendar The following custom CSS properties are available for styling: Custom CSS property | :----------------------------------------------------------| | `--vaadin-date-picker-date-border-radius` | | `--vaadin-date-picker-date-disabled-color` | | `--vaadin-date-picker-date-height` | | `--vaadin-date-picker-date-selected-background` | | `--vaadin-date-picker-date-selected-color` | | `--vaadin-date-picker-date-today-color` | | `--vaadin-date-picker-date-width` | | `--vaadin-date-picker-month-header-color` | | `--vaadin-date-picker-month-header-font-size` | | `--vaadin-date-picker-month-header-font-weight` | | `--vaadin-date-picker-month-padding` | | `--vaadin-date-picker-overlay-max-height` | | `--vaadin-date-picker-overlay-width` | | `--vaadin-date-picker-toolbar-padding` | | `--vaadin-date-picker-week-divider-color` | | `--vaadin-date-picker-week-number-color` | | `--vaadin-date-picker-week-number-font-size` | | `--vaadin-date-picker-weekday-color` | | `--vaadin-date-picker-weekday-font-size` | | `--vaadin-date-picker-weekday-font-weight` | | `--vaadin-date-picker-year-scroller-background` | | `--vaadin-date-picker-year-scroller-border-color` | | `--vaadin-date-picker-year-scroller-current-year-color` | | `--vaadin-date-picker-year-scroller-width` | | `--vaadin-field-default-width` | | `--vaadin-input-field-background` | | `--vaadin-input-field-border-color` | | `--vaadin-input-field-border-radius` | | `--vaadin-input-field-border-width` | | `--vaadin-input-field-bottom-end-radius` | | `--vaadin-input-field-bottom-start-radius` | | `--vaadin-input-field-button-text-color` | | `--vaadin-input-field-container-gap` | | `--vaadin-input-field-disabled-background` | | `--vaadin-input-field-disabled-text-color` | | `--vaadin-input-field-error-color` | | `--vaadin-input-field-error-font-size` | | `--vaadin-input-field-error-font-weight` | | `--vaadin-input-field-error-line-height` | | `--vaadin-input-field-gap` | | `--vaadin-input-field-helper-color` | | `--vaadin-input-field-helper-font-size` | | `--vaadin-input-field-helper-font-weight` | | `--vaadin-input-field-helper-line-height` | | `--vaadin-input-field-label-color` | | `--vaadin-input-field-label-font-size` | | `--vaadin-input-field-label-font-weight` | | `--vaadin-input-field-label-line-height` | | `--vaadin-input-field-padding` | | `--vaadin-input-field-placeholder-color` | | `--vaadin-input-field-required-indicator` | | `--vaadin-input-field-required-indicator-color` | | `--vaadin-input-field-top-end-radius` | | `--vaadin-input-field-top-start-radius` | | `--vaadin-input-field-value-color` | | `--vaadin-input-field-value-font-size` | | `--vaadin-input-field-value-font-weight` | | `--vaadin-input-field-value-line-height` | ### Internal components In addition to `<vaadin-date-picker>` itself, the following internal components are themable: - `<vaadin-date-picker-overlay-content>` - `<vaadin-date-picker-month-scroller>` - `<vaadin-date-picker-year-scroller>` - `<vaadin-date-picker-year>` - `<vaadin-month-calendar>` In order to style the overlay content, use `<vaadin-date-picker-overlay-content>` shadow DOM parts: Part name | Description ----------------------|-------------------- `years-toggle-button` | Fullscreen mode years scroller toggle `toolbar` | Toolbar with slotted buttons The following state attributes are available on the `<vaadin-date-picker-overlay-content>` element: Attribute | Description ----------------|------------------------------------------------- `desktop` | Set when the overlay content is in desktop mode `fullscreen` | Set when the overlay content is in fullscreen mode `years-visible` | Set when the year scroller is visible in fullscreen mode In order to style the month calendar, use `<vaadin-month-calendar>` shadow DOM parts: Part name | Description ----------------------|-------------------- `month-header` | Month title `weekdays` | Weekday container `weekday` | Weekday element `week-numbers` | Week numbers container `week-number` | Week number element `date` | Date element `disabled` | Disabled date element `focused` | Focused date element `selected` | Selected date element `today` | Date element corresponding to the current day `past` | Date element corresponding to the date in the past `future` | Date element corresponding to the date in the future In order to style year scroller elements, use `<vaadin-date-picker-year>` shadow DOM parts: Part name | Description ----------------------|-------------------- `year-number` | Year number `year-separator` | Year separator See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation. ### Change events Depending on the nature of the value change that the user attempts to commit e.g. by pressing Enter, the component can fire either a `change` event or an `unparsable-change` event: Value change | Event :------------------------|:------------------ empty => parsable | change empty => unparsable | unparsable-change parsable => empty | change parsable => parsable | change parsable => unparsable | change unparsable => empty | unparsable-change unparsable => parsable | change unparsable => unparsable | unparsable-change"""
+    """`<vaadin-date-picker>` is an input field that allows to enter a date by typing or by selecting from a calendar overlay. ```html <vaadin-date-picker label="Birthday"></vaadin-date-picker> ``` ```js datePicker.value = '2016-03-02'; ``` When the selected `value` is changed, a `value-changed` event is triggered. ### Styling The following shadow DOM parts are available for styling: Part name | Description ---------------------|---------------- `label` | The label element `input-field` | The element that wraps prefix, value and buttons `field-button` | Set on both clear and toggle buttons `clear-button` | The clear button `error-message` | The error message element `helper-text` | The helper text element wrapper `required-indicator` | The `required` state indicator element `toggle-button` | The toggle button `backdrop` | Backdrop of the overlay `overlay` | The overlay container `content` | The overlay content The following state attributes are available for styling: Attribute | Description ---------------------|--------------------------------- `disabled` | Set when the element is disabled `has-value` | Set when the element has a value `has-label` | Set when the element has a label `has-helper` | Set when the element has helper text or slot `has-error-message` | Set when the element has an error message `has-tooltip` | Set when the element has a slotted tooltip `invalid` | Set when the element is invalid `focused` | Set when the element is focused `focus-ring` | Set when the element is keyboard focused `readonly` | Set when the element is readonly `opened` | Set when the overlay is opened `week-numbers` | Set when week numbers are shown in the calendar The following custom CSS properties are available for styling: Custom CSS property | :----------------------------------------------------------| | `--vaadin-date-picker-date-border-radius` | | `--vaadin-date-picker-date-disabled-color` | | `--vaadin-date-picker-date-height` | | `--vaadin-date-picker-date-selected-background` | | `--vaadin-date-picker-date-selected-color` | | `--vaadin-date-picker-date-today-color` | | `--vaadin-date-picker-date-width` | | `--vaadin-date-picker-month-header-color` | | `--vaadin-date-picker-month-header-font-size` | | `--vaadin-date-picker-month-header-font-weight` | | `--vaadin-date-picker-month-padding` | | `--vaadin-date-picker-overlay-max-height` | | `--vaadin-date-picker-overlay-width` | | `--vaadin-date-picker-toolbar-padding` | | `--vaadin-date-picker-week-divider-color` | | `--vaadin-date-picker-week-number-color` | | `--vaadin-date-picker-week-number-font-size` | | `--vaadin-date-picker-weekday-color` | | `--vaadin-date-picker-weekday-font-size` | | `--vaadin-date-picker-weekday-font-weight` | | `--vaadin-date-picker-year-scroller-background` | | `--vaadin-date-picker-year-scroller-border-color` | | `--vaadin-date-picker-year-scroller-current-year-color` | | `--vaadin-date-picker-year-scroller-width` | | `--vaadin-field-default-width` | | `--vaadin-input-field-background` | | `--vaadin-input-field-border-color` | | `--vaadin-input-field-border-radius` | | `--vaadin-input-field-border-width` | | `--vaadin-input-field-bottom-end-radius` | | `--vaadin-input-field-bottom-start-radius` | | `--vaadin-input-field-button-text-color` | | `--vaadin-input-field-container-gap` | | `--vaadin-input-field-disabled-background` | | `--vaadin-input-field-disabled-text-color` | | `--vaadin-input-field-error-color` | | `--vaadin-input-field-error-font-size` | | `--vaadin-input-field-error-font-weight` | | `--vaadin-input-field-error-line-height` | | `--vaadin-input-field-gap` | | `--vaadin-input-field-helper-color` | | `--vaadin-input-field-helper-font-size` | | `--vaadin-input-field-helper-font-weight` | | `--vaadin-input-field-helper-line-height` | | `--vaadin-input-field-label-color` | | `--vaadin-input-field-label-font-size` | | `--vaadin-input-field-label-font-weight` | | `--vaadin-input-field-label-line-height` | | `--vaadin-input-field-padding` | | `--vaadin-input-field-placeholder-color` | | `--vaadin-input-field-required-indicator` | | `--vaadin-input-field-required-indicator-color` | | `--vaadin-input-field-top-end-radius` | | `--vaadin-input-field-top-start-radius` | | `--vaadin-input-field-value-color` | | `--vaadin-input-field-value-font-size` | | `--vaadin-input-field-value-font-weight` | | `--vaadin-input-field-value-line-height` | ### Internal components In addition to `<vaadin-date-picker>` itself, the following internal components are themable: - `<vaadin-date-picker-overlay-content>` - `<vaadin-date-picker-month-scroller>` - `<vaadin-date-picker-year-scroller>` - `<vaadin-date-picker-year>` - `<vaadin-month-calendar>` In order to style the overlay content, use `<vaadin-date-picker-overlay-content>` shadow DOM parts: Part name | Description ----------------------|-------------------- `years-toggle-button` | Fullscreen mode years scroller toggle `toolbar` | Toolbar with slotted buttons `loader` | Loading spinner shown while the date metadata provider is resolving The following state attributes are available on the `<vaadin-date-picker-overlay-content>` element: Attribute | Description ----------------|------------------------------------------------- `desktop` | Set when the overlay content is in desktop mode `fullscreen` | Set when the overlay content is in fullscreen mode `years-visible` | Set when the year scroller is visible in fullscreen mode `loading` | Set while the date metadata provider is resolving In order to style the month calendar, use `<vaadin-month-calendar>` shadow DOM parts: Part name | Description ----------------------|-------------------- `month-header` | Month title `weekdays` | Weekday container `weekday` | Weekday element `week-numbers` | Week numbers container `week-number` | Week number element `date` | Date element `disabled` | Disabled date element `loading` | Date element in a month whose metadata is currently being fetched `focused` | Focused date element `selected` | Selected date element `today` | Date element corresponding to the current day `past` | Date element corresponding to the date in the past `future` | Date element corresponding to the date in the future In order to style year scroller elements, use `<vaadin-date-picker-year>` shadow DOM parts: Part name | Description ----------------------|-------------------- `year-number` | Year number `year-separator` | Year separator See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation. ### Change events Depending on the nature of the value change that the user attempts to commit e.g. by pressing Enter, the component can fire either a `change` event or an `unparsable-change` event: Value change | Event :------------------------|:------------------ empty => parsable | change empty => unparsable | unparsable-change parsable => empty | change parsable => parsable | change parsable => unparsable | change unparsable => empty | unparsable-change unparsable => parsable | change unparsable => unparsable | unparsable-change"""
 
     tag = "vaadin-date-picker"
     schema = ComponentSchema(
         tag="vaadin-date-picker",
         class_name="VaadinDatePicker",
-        summary="`<vaadin-date-picker>` is an input field that allows to enter a date by typing or by selecting from a calendar overlay.\n\n```html\n<vaadin-date-picker label=\"Birthday\"></vaadin-date-picker>\n```\n\n```js\ndatePicker.value = '2016-03-02';\n```\n\nWhen the selected `value` is changed, a `value-changed` event is triggered.\n\n### Styling\n\nThe following shadow DOM parts are available for styling:\n\nPart name            | Description\n---------------------|----------------\n`label`              | The label element\n`input-field`        | The element that wraps prefix, value and buttons\n`field-button`       | Set on both clear and toggle buttons\n`clear-button`       | The clear button\n`error-message`      | The error message element\n`helper-text`        | The helper text element wrapper\n`required-indicator` | The `required` state indicator element\n`toggle-button`      | The toggle button\n`backdrop`           | Backdrop of the overlay\n`overlay`            | The overlay container\n`content`            | The overlay content\n\nThe following state attributes are available for styling:\n\nAttribute            | Description\n---------------------|---------------------------------\n`disabled`           | Set when the element is disabled\n`has-value`          | Set when the element has a value\n`has-label`          | Set when the element has a label\n`has-helper`         | Set when the element has helper text or slot\n`has-error-message`  | Set when the element has an error message\n`has-tooltip`        | Set when the element has a slotted tooltip\n`invalid`            | Set when the element is invalid\n`focused`            | Set when the element is focused\n`focus-ring`         | Set when the element is keyboard focused\n`readonly`           | Set when the element is readonly\n`opened`             | Set when the overlay is opened\n`week-numbers`       | Set when week numbers are shown in the calendar\n\nThe following custom CSS properties are available for styling:\n\nCustom CSS property                                        |\n:----------------------------------------------------------|\n| `--vaadin-date-picker-date-border-radius`                |\n| `--vaadin-date-picker-date-disabled-color`               |\n| `--vaadin-date-picker-date-height`                       |\n| `--vaadin-date-picker-date-selected-background`          |\n| `--vaadin-date-picker-date-selected-color`               |\n| `--vaadin-date-picker-date-today-color`                  |\n| `--vaadin-date-picker-date-width`                        |\n| `--vaadin-date-picker-month-header-color`                |\n| `--vaadin-date-picker-month-header-font-size`            |\n| `--vaadin-date-picker-month-header-font-weight`          |\n| `--vaadin-date-picker-month-padding`                     |\n| `--vaadin-date-picker-overlay-max-height`                |\n| `--vaadin-date-picker-overlay-width`                     |\n| `--vaadin-date-picker-toolbar-padding`                   |\n| `--vaadin-date-picker-week-divider-color`                |\n| `--vaadin-date-picker-week-number-color`                 |\n| `--vaadin-date-picker-week-number-font-size`             |\n| `--vaadin-date-picker-weekday-color`                     |\n| `--vaadin-date-picker-weekday-font-size`                 |\n| `--vaadin-date-picker-weekday-font-weight`               |\n| `--vaadin-date-picker-year-scroller-background`          |\n| `--vaadin-date-picker-year-scroller-border-color`        |\n| `--vaadin-date-picker-year-scroller-current-year-color`  |\n| `--vaadin-date-picker-year-scroller-width`               |\n| `--vaadin-field-default-width`                           |\n| `--vaadin-input-field-background`                        |\n| `--vaadin-input-field-border-color`                      |\n| `--vaadin-input-field-border-radius`                     |\n| `--vaadin-input-field-border-width`                      |\n| `--vaadin-input-field-bottom-end-radius`                 |\n| `--vaadin-input-field-bottom-start-radius`               |\n| `--vaadin-input-field-button-text-color`                 |\n| `--vaadin-input-field-container-gap`                     |\n| `--vaadin-input-field-disabled-background`               |\n| `--vaadin-input-field-disabled-text-color`               |\n| `--vaadin-input-field-error-color`                       |\n| `--vaadin-input-field-error-font-size`                   |\n| `--vaadin-input-field-error-font-weight`                 |\n| `--vaadin-input-field-error-line-height`                 |\n| `--vaadin-input-field-gap`                               |\n| `--vaadin-input-field-helper-color`                      |\n| `--vaadin-input-field-helper-font-size`                  |\n| `--vaadin-input-field-helper-font-weight`                |\n| `--vaadin-input-field-helper-line-height`                |\n| `--vaadin-input-field-label-color`                       |\n| `--vaadin-input-field-label-font-size`                   |\n| `--vaadin-input-field-label-font-weight`                 |\n| `--vaadin-input-field-label-line-height`                 |\n| `--vaadin-input-field-padding`                           |\n| `--vaadin-input-field-placeholder-color`                 |\n| `--vaadin-input-field-required-indicator`                |\n| `--vaadin-input-field-required-indicator-color`          |\n| `--vaadin-input-field-top-end-radius`                    |\n| `--vaadin-input-field-top-start-radius`                  |\n| `--vaadin-input-field-value-color`                       |\n| `--vaadin-input-field-value-font-size`                   |\n| `--vaadin-input-field-value-font-weight`                 |\n| `--vaadin-input-field-value-line-height`                 |\n\n### Internal components\n\nIn addition to `<vaadin-date-picker>` itself, the following internal\ncomponents are themable:\n\n- `<vaadin-date-picker-overlay-content>`\n- `<vaadin-date-picker-month-scroller>`\n- `<vaadin-date-picker-year-scroller>`\n- `<vaadin-date-picker-year>`\n- `<vaadin-month-calendar>`\n\nIn order to style the overlay content, use `<vaadin-date-picker-overlay-content>` shadow DOM parts:\n\nPart name             | Description\n----------------------|--------------------\n`years-toggle-button` | Fullscreen mode years scroller toggle\n`toolbar`             | Toolbar with slotted buttons\n\nThe following state attributes are available on the `<vaadin-date-picker-overlay-content>` element:\n\nAttribute       | Description\n----------------|-------------------------------------------------\n`desktop`       | Set when the overlay content is in desktop mode\n`fullscreen`    | Set when the overlay content is in fullscreen mode\n`years-visible` | Set when the year scroller is visible in fullscreen mode\n\nIn order to style the month calendar, use `<vaadin-month-calendar>` shadow DOM parts:\n\nPart name             | Description\n----------------------|--------------------\n`month-header`        | Month title\n`weekdays`            | Weekday container\n`weekday`             | Weekday element\n`week-numbers`        | Week numbers container\n`week-number`         | Week number element\n`date`                | Date element\n`disabled`            | Disabled date element\n`focused`             | Focused date element\n`selected`            | Selected date element\n`today`               | Date element corresponding to the current day\n`past`                | Date element corresponding to the date in the past\n`future`              | Date element corresponding to the date in the future\n\nIn order to style year scroller elements, use `<vaadin-date-picker-year>` shadow DOM parts:\n\nPart name             | Description\n----------------------|--------------------\n`year-number`         | Year number\n`year-separator`      | Year separator\n\nSee [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.\n\n### Change events\n\nDepending on the nature of the value change that the user attempts to commit e.g. by pressing Enter,\nthe component can fire either a `change` event or an `unparsable-change` event:\n\nValue change             | Event\n:------------------------|:------------------\nempty => parsable        | change\nempty => unparsable      | unparsable-change\nparsable => empty        | change\nparsable => parsable     | change\nparsable => unparsable   | change\nunparsable => empty      | unparsable-change\nunparsable => parsable   | change\nunparsable => unparsable | unparsable-change",
+        summary="`<vaadin-date-picker>` is an input field that allows to enter a date by typing or by selecting from a calendar overlay.\n\n```html\n<vaadin-date-picker label=\"Birthday\"></vaadin-date-picker>\n```\n\n```js\ndatePicker.value = '2016-03-02';\n```\n\nWhen the selected `value` is changed, a `value-changed` event is triggered.\n\n### Styling\n\nThe following shadow DOM parts are available for styling:\n\nPart name            | Description\n---------------------|----------------\n`label`              | The label element\n`input-field`        | The element that wraps prefix, value and buttons\n`field-button`       | Set on both clear and toggle buttons\n`clear-button`       | The clear button\n`error-message`      | The error message element\n`helper-text`        | The helper text element wrapper\n`required-indicator` | The `required` state indicator element\n`toggle-button`      | The toggle button\n`backdrop`           | Backdrop of the overlay\n`overlay`            | The overlay container\n`content`            | The overlay content\n\nThe following state attributes are available for styling:\n\nAttribute            | Description\n---------------------|---------------------------------\n`disabled`           | Set when the element is disabled\n`has-value`          | Set when the element has a value\n`has-label`          | Set when the element has a label\n`has-helper`         | Set when the element has helper text or slot\n`has-error-message`  | Set when the element has an error message\n`has-tooltip`        | Set when the element has a slotted tooltip\n`invalid`            | Set when the element is invalid\n`focused`            | Set when the element is focused\n`focus-ring`         | Set when the element is keyboard focused\n`readonly`           | Set when the element is readonly\n`opened`             | Set when the overlay is opened\n`week-numbers`       | Set when week numbers are shown in the calendar\n\nThe following custom CSS properties are available for styling:\n\nCustom CSS property                                        |\n:----------------------------------------------------------|\n| `--vaadin-date-picker-date-border-radius`                |\n| `--vaadin-date-picker-date-disabled-color`               |\n| `--vaadin-date-picker-date-height`                       |\n| `--vaadin-date-picker-date-selected-background`          |\n| `--vaadin-date-picker-date-selected-color`               |\n| `--vaadin-date-picker-date-today-color`                  |\n| `--vaadin-date-picker-date-width`                        |\n| `--vaadin-date-picker-month-header-color`                |\n| `--vaadin-date-picker-month-header-font-size`            |\n| `--vaadin-date-picker-month-header-font-weight`          |\n| `--vaadin-date-picker-month-padding`                     |\n| `--vaadin-date-picker-overlay-max-height`                |\n| `--vaadin-date-picker-overlay-width`                     |\n| `--vaadin-date-picker-toolbar-padding`                   |\n| `--vaadin-date-picker-week-divider-color`                |\n| `--vaadin-date-picker-week-number-color`                 |\n| `--vaadin-date-picker-week-number-font-size`             |\n| `--vaadin-date-picker-weekday-color`                     |\n| `--vaadin-date-picker-weekday-font-size`                 |\n| `--vaadin-date-picker-weekday-font-weight`               |\n| `--vaadin-date-picker-year-scroller-background`          |\n| `--vaadin-date-picker-year-scroller-border-color`        |\n| `--vaadin-date-picker-year-scroller-current-year-color`  |\n| `--vaadin-date-picker-year-scroller-width`               |\n| `--vaadin-field-default-width`                           |\n| `--vaadin-input-field-background`                        |\n| `--vaadin-input-field-border-color`                      |\n| `--vaadin-input-field-border-radius`                     |\n| `--vaadin-input-field-border-width`                      |\n| `--vaadin-input-field-bottom-end-radius`                 |\n| `--vaadin-input-field-bottom-start-radius`               |\n| `--vaadin-input-field-button-text-color`                 |\n| `--vaadin-input-field-container-gap`                     |\n| `--vaadin-input-field-disabled-background`               |\n| `--vaadin-input-field-disabled-text-color`               |\n| `--vaadin-input-field-error-color`                       |\n| `--vaadin-input-field-error-font-size`                   |\n| `--vaadin-input-field-error-font-weight`                 |\n| `--vaadin-input-field-error-line-height`                 |\n| `--vaadin-input-field-gap`                               |\n| `--vaadin-input-field-helper-color`                      |\n| `--vaadin-input-field-helper-font-size`                  |\n| `--vaadin-input-field-helper-font-weight`                |\n| `--vaadin-input-field-helper-line-height`                |\n| `--vaadin-input-field-label-color`                       |\n| `--vaadin-input-field-label-font-size`                   |\n| `--vaadin-input-field-label-font-weight`                 |\n| `--vaadin-input-field-label-line-height`                 |\n| `--vaadin-input-field-padding`                           |\n| `--vaadin-input-field-placeholder-color`                 |\n| `--vaadin-input-field-required-indicator`                |\n| `--vaadin-input-field-required-indicator-color`          |\n| `--vaadin-input-field-top-end-radius`                    |\n| `--vaadin-input-field-top-start-radius`                  |\n| `--vaadin-input-field-value-color`                       |\n| `--vaadin-input-field-value-font-size`                   |\n| `--vaadin-input-field-value-font-weight`                 |\n| `--vaadin-input-field-value-line-height`                 |\n\n### Internal components\n\nIn addition to `<vaadin-date-picker>` itself, the following internal\ncomponents are themable:\n\n- `<vaadin-date-picker-overlay-content>`\n- `<vaadin-date-picker-month-scroller>`\n- `<vaadin-date-picker-year-scroller>`\n- `<vaadin-date-picker-year>`\n- `<vaadin-month-calendar>`\n\nIn order to style the overlay content, use `<vaadin-date-picker-overlay-content>` shadow DOM parts:\n\nPart name             | Description\n----------------------|--------------------\n`years-toggle-button` | Fullscreen mode years scroller toggle\n`toolbar`             | Toolbar with slotted buttons\n`loader`              | Loading spinner shown while the date metadata provider is resolving\n\nThe following state attributes are available on the `<vaadin-date-picker-overlay-content>` element:\n\nAttribute       | Description\n----------------|-------------------------------------------------\n`desktop`       | Set when the overlay content is in desktop mode\n`fullscreen`    | Set when the overlay content is in fullscreen mode\n`years-visible` | Set when the year scroller is visible in fullscreen mode\n`loading`       | Set while the date metadata provider is resolving\n\nIn order to style the month calendar, use `<vaadin-month-calendar>` shadow DOM parts:\n\nPart name             | Description\n----------------------|--------------------\n`month-header`        | Month title\n`weekdays`            | Weekday container\n`weekday`             | Weekday element\n`week-numbers`        | Week numbers container\n`week-number`         | Week number element\n`date`                | Date element\n`disabled`            | Disabled date element\n`loading`             | Date element in a month whose metadata is currently being fetched\n`focused`             | Focused date element\n`selected`            | Selected date element\n`today`               | Date element corresponding to the current day\n`past`                | Date element corresponding to the date in the past\n`future`              | Date element corresponding to the date in the future\n\nIn order to style year scroller elements, use `<vaadin-date-picker-year>` shadow DOM parts:\n\nPart name             | Description\n----------------------|--------------------\n`year-number`         | Year number\n`year-separator`      | Year separator\n\nSee [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.\n\n### Change events\n\nDepending on the nature of the value change that the user attempts to commit e.g. by pressing Enter,\nthe component can fire either a `change` event or an `unparsable-change` event:\n\nValue change             | Event\n:------------------------|:------------------\nempty => parsable        | change\nempty => unparsable      | unparsable-change\nparsable => empty        | change\nparsable => parsable     | change\nparsable => unparsable   | change\nunparsable => empty      | unparsable-change\nunparsable => parsable   | change\nunparsable => unparsable | unparsable-change",
         props=(
+            PropertySchema(
+                name="accessible-description-ref",
+                kind="string",
+                choices=(),
+                default=None,
+                description="A space-separated list of IDs referencing the elements that\ndescribe the component for screen reader users. The referenced\nelements are announced in addition to the helper text and\nthe error message.",
+            ),
             PropertySchema(
                 name="accessible-name",
                 kind="string",
                 choices=(),
                 default=None,
-                description="String used to label the component to screen reader users.",
+                description="String used to label the component for screen reader users.",
             ),
             PropertySchema(
                 name="accessible-name-ref",
                 kind="string",
                 choices=(),
                 default=None,
-                description="Id of the element used as label of the component to screen reader users.",
+                description="A space-separated list of IDs referencing the elements that\nlabel the component for screen reader users.",
             ),
             PropertySchema(
                 name="allowed-char-pattern",
@@ -569,6 +589,14 @@ class VaadinDatePicker(Component):
                 description="Set to true to display the clear icon which clears the input.\nThis also enables clearing the input when pressing Esc key.",
             ),
             PropertySchema(
+                name="date-metadata-provider",
+                kind="json",
+                choices=(),
+                type_text="DatePickerDateMetadataProvider | null | undefined",
+                default=None,
+                description="A function that provides metadata for the dates the calendar is about to render: whether they\nare disabled, and CSS `part` names for styling from outside using the `::part()` selector.\nUnlike `isDateDisabled`, which is called once per date, the metadata provider is called for\na range of dates at a time, and again as the calendar renders further dates.\n\nIt receives a `DatePickerDateRange` and returns an array of `DatePickerDateMetadata` objects\nfor the dates in that range that have metadata. It can return a `Promise` to load the metadata\nasynchronously, and `null` or `undefined` when no date in the range has metadata.\n\nThe returned array has the following structure:\n\n```js\n[\n  // The date is an ISO 8601 string.\n  { date: '2026-01-01', disabled: true },\n\n  // Adds a custom part name to the date.\n  { date: '2026-01-02', part: 'busy' },\n]\n```\n\nA date is disabled if its metadata marks it disabled, or `isDateDisabled` returns `true`, or\nit is outside `min` and `max`. Disabled dates are not selectable, and typing a disabled date in\nthe field makes it invalid. The provider does not affect which date is focused when opening the\noverlay. Use `initialPosition` property to provide a selectable date.\n\nWhile a returned `Promise` is pending, the dates it covers are not disabled yet and render with\nthe `loading` part. If the function throws or rejects, corresponding dates are requested again\nthe next time the user navigates.\n\nThe provider is used for validation also when the overlay is closed. Date is considered valid\nwhile the provider is pending, and is re-validated again after the metadata is loaded.\n\nKeep a stable reference to the function: assigning a new one clears the cache and re-fetches\nvisible range. Call `clearCache()` to re-fetch when the data behind the same function changed.",
+            ),
+            PropertySchema(
                 name="disabled", kind="boolean", choices=(), default=None, description="If true, the user cannot interact with this element."
             ),
             PropertySchema(name="error-message", kind="string", choices=(), default=None, description="Error to show when the field is invalid."),
@@ -595,7 +623,7 @@ class VaadinDatePicker(Component):
                 choices=(),
                 type_text="function(DatePickerDate): boolean | undefined",
                 default=None,
-                description="A function to be used to determine whether the user can select a given date.\nReceives a `DatePickerDate` object of the date to be selected and should return a\nboolean.",
+                description="A function to be used to determine whether the user can select a given date.\nReceives a `DatePickerDate` object of the date to be selected and should return a\nboolean.\n\nThe function is called once per date and has to answer synchronously. Use\n`dateMetadataProvider` when the answer has to be loaded first, or when dates also need\ncustom part names. A date is disabled when either of the two disables it.",
             ),
             PropertySchema(
                 name="label",
@@ -641,6 +669,7 @@ class VaadinDatePicker(Component):
                 default=None,
                 description="Set true to display ISO-8601 week numbers in the calendar. Notice that\ndisplaying week numbers is only supported when `i18n.firstDayOfWeek`\nis 1 (Monday).",
             ),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
             PropertySchema(
                 name="title",
                 kind="string",
@@ -655,13 +684,6 @@ class VaadinDatePicker(Component):
                 default=None,
                 description='Selected date.\n\nSupported date formats:\n- ISO 8601 `"YYYY-MM-DD"` (default)\n- 6-digit extended ISO 8601 `"+YYYYYY-MM-DD"`, `"-YYYYYY-MM-DD"`',
             ),
-            PropertySchema(
-                name="theme",
-                kind="string",
-                choices=(),
-                default=None,
-                description="Space-separated theme variants, such as `primary` or `small`, which the element propagates to its parts.",
-            ),
         ),
         events=("change", "invalid-changed", "opened-changed", "unparsable-change", "validated", "value-changed"),
         slots=(),
@@ -671,6 +693,7 @@ class VaadinDatePicker(Component):
         self,
         *children: Child,
         key: str | None = None,
+        accessible_description_ref: str | None = None,
         accessible_name: str | None = None,
         accessible_name_ref: str | None = None,
         allowed_char_pattern: str | None = None,
@@ -678,6 +701,7 @@ class VaadinDatePicker(Component):
         autofocus: bool | None = None,
         autoselect: bool | None = None,
         clear_button_visible: bool | None = None,
+        date_metadata_provider: Any = None,
         disabled: bool | None = None,
         error_message: str | None = None,
         helper_text: str | None = None,
@@ -695,15 +719,16 @@ class VaadinDatePicker(Component):
         readonly: bool | None = None,
         required: bool | None = None,
         show_week_numbers: bool | None = None,
+        theme: str | None = None,
         title: str | None = None,
         value: str | None = None,
-        theme: str | None = None,
         **props: Any,
     ) -> None:
         super().__init__(
             *children,
             key=key,
             props={
+                "accessible-description-ref": accessible_description_ref,
                 "accessible-name": accessible_name,
                 "accessible-name-ref": accessible_name_ref,
                 "allowed-char-pattern": allowed_char_pattern,
@@ -711,6 +736,7 @@ class VaadinDatePicker(Component):
                 "autofocus": autofocus,
                 "autoselect": autoselect,
                 "clear-button-visible": clear_button_visible,
+                "date-metadata-provider": date_metadata_provider,
                 "disabled": disabled,
                 "error-message": error_message,
                 "helper-text": helper_text,
@@ -728,22 +754,22 @@ class VaadinDatePicker(Component):
                 "readonly": readonly,
                 "required": required,
                 "show-week-numbers": show_week_numbers,
+                "theme": theme,
                 "title": title,
                 "value": value,
-                "theme": theme,
             },
             **props,
         )
 
 
 class VaadinDialog(Component):
-    """`<vaadin-dialog>` is a Web Component for creating customized modal dialogs. ### Rendering The content of the dialog can be populated by using the renderer callback function. The renderer function provides `root`, `dialog` arguments. Generate DOM content, append it to the `root` element and control the state of the host element by accessing `dialog`. Before generating new content, users are able to check if there is already content in `root` for reusing it. ```html <vaadin-dialog id="dialog"></vaadin-dialog> ``` ```js const dialog = document.querySelector('#dialog'); dialog.renderer = function(root, dialog) { root.textContent = "Sample dialog"; }; ``` Renderer is called on the opening of the dialog. DOM generated during the renderer call can be reused in the next renderer call and will be provided with the `root` argument. On first call it will be empty. ### Styling The following shadow DOM parts are available for styling: Part name | Description -----------------|------------------------------------------- `backdrop` | Backdrop of the overlay `overlay` | The overlay container `content` | The overlay content `header` | Element wrapping title and header content `header-content` | Element wrapping the header content slot `title` | Element wrapping the title slot `footer` | Element wrapping the footer slot The following state attributes are available for styling: Attribute | Description -----------------|-------------------------------------------- `has-title` | Set when the element has a title `has-header` | Set when the element has header renderer `has-footer` | Set when the element has footer renderer `overflow` | Set to `top`, `bottom`, none or both The following custom CSS properties are available for styling: Custom CSS property | :--------------------------------------------| |`--vaadin-dialog-background` | |`--vaadin-dialog-border-color` | |`--vaadin-dialog-border-radius` | |`--vaadin-dialog-border-width` | |`--vaadin-dialog-max-width` | |`--vaadin-dialog-min-width` | |`--vaadin-dialog-overflow-indicator-color` | |`--vaadin-dialog-overflow-indicator-height` | |`--vaadin-dialog-padding` | |`--vaadin-dialog-shadow` | |`--vaadin-dialog-text-color` | |`--vaadin-dialog-title-color` | |`--vaadin-dialog-title-font-size` | |`--vaadin-dialog-title-font-weight` | |`--vaadin-dialog-title-line-height` | |`--vaadin-dialog-toolbar-gap` | |`--vaadin-overlay-backdrop-background` | See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation."""
+    """`<vaadin-dialog>` is a Web Component for creating customized modal dialogs. ```html <vaadin-dialog header-title="Title"> <div>Dialog content</div> <div slot="footer">Footer</div> </vaadin-dialog> ``` ### Slots Dialog supports following slots for providing content: Name | Description -----------------|------------- (none) | Default slot for the content `header-content` | Slot for the header content `footer` | Slot for the footer content #### Renderer (deprecated) The content of the dialog can also be populated by using the renderer callback functions, although this approach is deprecated in favor of slotted content. The renderer function provides `root`, `dialog` arguments. Generate DOM content, append it to the `root` element and control the state of the host element by accessing `dialog`. Before generating new content, users are able to check if there is already content in `root` for reusing it. ```html <vaadin-dialog id="dialog"></vaadin-dialog> ``` ```js const dialog = document.querySelector('#dialog'); dialog.renderer = function(root, dialog) { root.textContent = "Sample dialog"; }; ``` Renderer is called on the opening of the dialog. DOM generated during the renderer call can be reused in the next renderer call and will be provided with the `root` argument. On first call it will be empty. ### Styling The following shadow DOM parts are available for styling: Part name | Description -----------------|------------------------------------------- `backdrop` | Backdrop of the overlay `overlay` | The overlay container `content` | The overlay content `header` | Element wrapping title and header content `header-content` | Element wrapping the header content slot `title` | Element wrapping the title slot `footer` | Element wrapping the footer slot The following state attributes are available for styling: Attribute | Description -----------------|-------------------------------------------- `has-title` | Set when the element has a title `has-header` | Set when the element has header content `has-footer` | Set when the element has footer content `overflow` | Set to `top`, `bottom`, none or both The following custom CSS properties are available for styling: Custom CSS property | :--------------------------------------------| |`--vaadin-dialog-background` | |`--vaadin-dialog-border-color` | |`--vaadin-dialog-border-radius` | |`--vaadin-dialog-border-width` | |`--vaadin-dialog-max-width` | |`--vaadin-dialog-min-width` | |`--vaadin-dialog-overflow-indicator-color` | |`--vaadin-dialog-overflow-indicator-height` | |`--vaadin-dialog-padding` | |`--vaadin-dialog-shadow` | |`--vaadin-dialog-text-color` | |`--vaadin-dialog-title-color` | |`--vaadin-dialog-title-font-size` | |`--vaadin-dialog-title-font-weight` | |`--vaadin-dialog-title-line-height` | |`--vaadin-dialog-toolbar-gap` | |`--vaadin-overlay-backdrop-background` | See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation."""
 
     tag = "vaadin-dialog"
     schema = ComponentSchema(
         tag="vaadin-dialog",
         class_name="VaadinDialog",
-        summary='`<vaadin-dialog>` is a Web Component for creating customized modal dialogs.\n\n### Rendering\n\nThe content of the dialog can be populated by using the renderer callback function.\n\nThe renderer function provides `root`, `dialog` arguments.\nGenerate DOM content, append it to the `root` element and control the state\nof the host element by accessing `dialog`. Before generating new content,\nusers are able to check if there is already content in `root` for reusing it.\n\n```html\n<vaadin-dialog id="dialog"></vaadin-dialog>\n```\n```js\nconst dialog = document.querySelector(\'#dialog\');\ndialog.renderer = function(root, dialog) {\n  root.textContent = "Sample dialog";\n};\n```\n\nRenderer is called on the opening of the dialog.\nDOM generated during the renderer call can be reused\nin the next renderer call and will be provided with the `root` argument.\nOn first call it will be empty.\n\n### Styling\n\nThe following shadow DOM parts are available for styling:\n\nPart name        | Description\n-----------------|-------------------------------------------\n`backdrop`       | Backdrop of the overlay\n`overlay`        | The overlay container\n`content`        | The overlay content\n`header`         | Element wrapping title and header content\n`header-content` | Element wrapping the header content slot\n`title`          | Element wrapping the title slot\n`footer`         | Element wrapping the footer slot\n\nThe following state attributes are available for styling:\n\nAttribute        | Description\n-----------------|--------------------------------------------\n`has-title`      | Set when the element has a title\n`has-header`     | Set when the element has header renderer\n`has-footer`     | Set when the element has footer renderer\n`overflow`       | Set to `top`, `bottom`, none or both\n\nThe following custom CSS properties are available for styling:\n\nCustom CSS property                          |\n:--------------------------------------------|\n|`--vaadin-dialog-background`                |\n|`--vaadin-dialog-border-color`              |\n|`--vaadin-dialog-border-radius`             |\n|`--vaadin-dialog-border-width`              |\n|`--vaadin-dialog-max-width`                 |\n|`--vaadin-dialog-min-width`                 |\n|`--vaadin-dialog-overflow-indicator-color`  |\n|`--vaadin-dialog-overflow-indicator-height` |\n|`--vaadin-dialog-padding`                   |\n|`--vaadin-dialog-shadow`                    |\n|`--vaadin-dialog-text-color`                |\n|`--vaadin-dialog-title-color`               |\n|`--vaadin-dialog-title-font-size`           |\n|`--vaadin-dialog-title-font-weight`         |\n|`--vaadin-dialog-title-line-height`         |\n|`--vaadin-dialog-toolbar-gap`               |\n|`--vaadin-overlay-backdrop-background`      |\n\nSee [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.',
+        summary='`<vaadin-dialog>` is a Web Component for creating customized modal dialogs.\n\n```html\n<vaadin-dialog header-title="Title">\n  <div>Dialog content</div>\n  <div slot="footer">Footer</div>\n</vaadin-dialog>\n```\n\n### Slots\n\nDialog supports following slots for providing content:\n\nName             | Description\n-----------------|-------------\n(none)           | Default slot for the content\n`header-content` | Slot for the header content\n`footer`         | Slot for the footer content\n\n#### Renderer (deprecated)\n\nThe content of the dialog can also be populated by using the renderer callback functions,\nalthough this approach is deprecated in favor of slotted content.\n\nThe renderer function provides `root`, `dialog` arguments.\nGenerate DOM content, append it to the `root` element and control the state\nof the host element by accessing `dialog`. Before generating new content,\nusers are able to check if there is already content in `root` for reusing it.\n\n```html\n<vaadin-dialog id="dialog"></vaadin-dialog>\n```\n```js\nconst dialog = document.querySelector(\'#dialog\');\ndialog.renderer = function(root, dialog) {\n  root.textContent = "Sample dialog";\n};\n```\n\nRenderer is called on the opening of the dialog.\nDOM generated during the renderer call can be reused\nin the next renderer call and will be provided with the `root` argument.\nOn first call it will be empty.\n\n### Styling\n\nThe following shadow DOM parts are available for styling:\n\nPart name        | Description\n-----------------|-------------------------------------------\n`backdrop`       | Backdrop of the overlay\n`overlay`        | The overlay container\n`content`        | The overlay content\n`header`         | Element wrapping title and header content\n`header-content` | Element wrapping the header content slot\n`title`          | Element wrapping the title slot\n`footer`         | Element wrapping the footer slot\n\nThe following state attributes are available for styling:\n\nAttribute        | Description\n-----------------|--------------------------------------------\n`has-title`      | Set when the element has a title\n`has-header`     | Set when the element has header content\n`has-footer`     | Set when the element has footer content\n`overflow`       | Set to `top`, `bottom`, none or both\n\nThe following custom CSS properties are available for styling:\n\nCustom CSS property                          |\n:--------------------------------------------|\n|`--vaadin-dialog-background`                |\n|`--vaadin-dialog-border-color`              |\n|`--vaadin-dialog-border-radius`             |\n|`--vaadin-dialog-border-width`              |\n|`--vaadin-dialog-max-width`                 |\n|`--vaadin-dialog-min-width`                 |\n|`--vaadin-dialog-overflow-indicator-color`  |\n|`--vaadin-dialog-overflow-indicator-height` |\n|`--vaadin-dialog-padding`                   |\n|`--vaadin-dialog-shadow`                    |\n|`--vaadin-dialog-text-color`                |\n|`--vaadin-dialog-title-color`               |\n|`--vaadin-dialog-title-font-size`           |\n|`--vaadin-dialog-title-font-weight`         |\n|`--vaadin-dialog-title-line-height`         |\n|`--vaadin-dialog-toolbar-gap`               |\n|`--vaadin-overlay-backdrop-background`      |\n\nSee [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.',
         props=(
             PropertySchema(
                 name="draggable",
@@ -804,6 +830,13 @@ class VaadinDialog(Component):
                 description="Set to true to remove backdrop and allow click events on background elements.",
             ),
             PropertySchema(
+                name="no-autofocus",
+                kind="boolean",
+                choices=(),
+                default=None,
+                description="Set to true to prevent focus from moving into the dialog on open.\n\nThis property only works for non-modal dialogs and is ignored\nfor modal ones, where focus must always stay inside.\n\nA field with `autofocus` inside the dialog still receives\nfocus on open.",
+            ),
+            PropertySchema(
                 name="no-close-on-esc", kind="boolean", choices=(), default=None, description="Set to true to disable closing dialog on Escape press"
             ),
             PropertySchema(
@@ -813,7 +846,13 @@ class VaadinDialog(Component):
                 default=None,
                 description="Set to true to disable closing dialog on outside click",
             ),
-            PropertySchema(name="no-focus-trap", kind="boolean", choices=(), default=None, description="Set to true to disable focus trapping."),
+            PropertySchema(
+                name="no-focus-trap",
+                kind="boolean",
+                choices=(),
+                default=None,
+                description="Set to true to prevent the dialog from receiving focus\non open and trapping it inside.\n\nA field with `autofocus` inside the dialog still receives\nfocus on open.",
+            ),
             PropertySchema(
                 name="opened", kind="boolean", choices=(), default=None, description="True if the dialog is visible and available for interaction."
             ),
@@ -839,6 +878,7 @@ class VaadinDialog(Component):
                 default=None,
                 description="Set to true to enable resizing the dialog by dragging the corners and edges.",
             ),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
             PropertySchema(
                 name="top",
                 kind="string",
@@ -852,13 +892,6 @@ class VaadinDialog(Component):
                 choices=(),
                 default=None,
                 description="Set the width of the dialog.\nIf a unitless number is provided, pixels are assumed.",
-            ),
-            PropertySchema(
-                name="theme",
-                kind="string",
-                choices=(),
-                default=None,
-                description="Space-separated theme variants, such as `primary` or `small`, which the element propagates to its parts.",
             ),
         ),
         events=("closed", "drag-start", "dragged", "opened-changed", "resize", "resize-start"),
@@ -877,6 +910,7 @@ class VaadinDialog(Component):
         keep_in_viewport: bool | None = None,
         left: str | None = None,
         modeless: bool | None = None,
+        no_autofocus: bool | None = None,
         no_close_on_esc: bool | None = None,
         no_close_on_outside_click: bool | None = None,
         no_focus_trap: bool | None = None,
@@ -884,9 +918,9 @@ class VaadinDialog(Component):
         overlay_role: str | None = None,
         renderer: Any = None,
         resizable: bool | None = None,
+        theme: str | None = None,
         top: str | None = None,
         width: str | None = None,
-        theme: str | None = None,
         **props: Any,
     ) -> None:
         super().__init__(
@@ -901,6 +935,7 @@ class VaadinDialog(Component):
                 "keep-in-viewport": keep_in_viewport,
                 "left": left,
                 "modeless": modeless,
+                "no-autofocus": no_autofocus,
                 "no-close-on-esc": no_close_on_esc,
                 "no-close-on-outside-click": no_close_on_outside_click,
                 "no-focus-trap": no_focus_trap,
@@ -908,9 +943,9 @@ class VaadinDialog(Component):
                 "overlay-role": overlay_role,
                 "renderer": renderer,
                 "resizable": resizable,
+                "theme": theme,
                 "top": top,
                 "width": width,
-                "theme": theme,
             },
             **props,
         )
@@ -980,13 +1015,7 @@ class VaadinGridColumnGroup(Component):
                 default=None,
                 description="When true, the cells for this column will be rendered with the `role` attribute\nset as `rowheader`, instead of the `gridcell` role value used by default.\n\nWhen a column is set as row header, its cells will be announced by screen readers\nwhile navigating to help user identify the current row as uniquely as possible.",
             ),
-            PropertySchema(
-                name="text-align",
-                kind="string",
-                choices=(),
-                default=None,
-                description='Aligns the columns cell content horizontally.\nSupported values: "start", "center" and "end".',
-            ),
+            PropertySchema(name="text-align", kind="string", choices=(), default=None, description="Aligns the columns cell content horizontally."),
             PropertySchema(
                 name="width",
                 kind="string",
@@ -1126,19 +1155,13 @@ class VaadinGridColumn(Component):
                 default=None,
                 description="When true, the cells for this column will be rendered with the `role` attribute\nset as `rowheader`, instead of the `gridcell` role value used by default.\n\nWhen a column is set as row header, its cells will be announced by screen readers\nwhile navigating to help user identify the current row as uniquely as possible.",
             ),
-            PropertySchema(
-                name="text-align",
-                kind="string",
-                choices=(),
-                default=None,
-                description='Aligns the columns cell content horizontally.\nSupported values: "start", "center" and "end".',
-            ),
+            PropertySchema(name="text-align", kind="string", choices=(), default=None, description="Aligns the columns cell content horizontally."),
             PropertySchema(
                 name="width",
                 kind="string",
                 choices=(),
                 default=None,
-                description="Width of the cells for this column.\n\nPlease note that using the `em` length unit is discouraged as\nit might lead to misalignment issues if the header, body, and footer\ncells have different font sizes. Instead, use `rem` if you need\na length unit relative to the font size.",
+                description="Width of the cells for this column.\nSetting the property to `null` or `undefined` restores the default width.\n\nPlease note that using the `em` length unit is discouraged as\nit might lead to misalignment issues if the header, body, and footer\ncells have different font sizes. Instead, use `rem` if you need\na length unit relative to the font size.",
             ),
         ),
         events=(),
@@ -1274,19 +1297,13 @@ class VaadinGridFilterColumn(Component):
                 default=None,
                 description="When true, the cells for this column will be rendered with the `role` attribute\nset as `rowheader`, instead of the `gridcell` role value used by default.\n\nWhen a column is set as row header, its cells will be announced by screen readers\nwhile navigating to help user identify the current row as uniquely as possible.",
             ),
-            PropertySchema(
-                name="text-align",
-                kind="string",
-                choices=(),
-                default=None,
-                description='Aligns the columns cell content horizontally.\nSupported values: "start", "center" and "end".',
-            ),
+            PropertySchema(name="text-align", kind="string", choices=(), default=None, description="Aligns the columns cell content horizontally."),
             PropertySchema(
                 name="width",
                 kind="string",
                 choices=(),
                 default=None,
-                description="Width of the cells for this column.\n\nPlease note that using the `em` length unit is discouraged as\nit might lead to misalignment issues if the header, body, and footer\ncells have different font sizes. Instead, use `rem` if you need\na length unit relative to the font size.",
+                description="Width of the cells for this column.\nSetting the property to `null` or `undefined` restores the default width.\n\nPlease note that using the `em` length unit is discouraged as\nit might lead to misalignment issues if the header, body, and footer\ncells have different font sizes. Instead, use `rem` if you need\na length unit relative to the font size.",
             ),
         ),
         events=(),
@@ -1352,14 +1369,8 @@ class VaadinGridFilter(Component):
             PropertySchema(
                 name="path", kind="string", choices=(), default=None, description="JS Path of the property in the item used for filtering the data."
             ),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
             PropertySchema(name="value", kind="string", choices=(), default=None, description="Current filter value."),
-            PropertySchema(
-                name="theme",
-                kind="string",
-                choices=(),
-                default=None,
-                description="Space-separated theme variants, such as `primary` or `small`, which the element propagates to its parts.",
-            ),
         ),
         events=("value-changed",),
         slots=(),
@@ -1370,8 +1381,8 @@ class VaadinGridFilter(Component):
         *children: Child,
         key: str | None = None,
         path: str | None = None,
-        value: str | None = None,
         theme: str | None = None,
+        value: str | None = None,
         **props: Any,
     ) -> None:
         super().__init__(
@@ -1379,8 +1390,8 @@ class VaadinGridFilter(Component):
             key=key,
             props={
                 "path": path,
-                "value": value,
                 "theme": theme,
+                "value": value,
             },
             **props,
         )
@@ -1477,13 +1488,7 @@ class VaadinGridSelectionColumn(Component):
                 description="When true, the cells for this column will be rendered with the `role` attribute\nset as `rowheader`, instead of the `gridcell` role value used by default.\n\nWhen a column is set as row header, its cells will be announced by screen readers\nwhile navigating to help user identify the current row as uniquely as possible.",
             ),
             PropertySchema(name="select-all", kind="boolean", choices=(), default=None, description="When true, all the items are selected."),
-            PropertySchema(
-                name="text-align",
-                kind="string",
-                choices=(),
-                default=None,
-                description='Aligns the columns cell content horizontally.\nSupported values: "start", "center" and "end".',
-            ),
+            PropertySchema(name="text-align", kind="string", choices=(), default=None, description="Aligns the columns cell content horizontally."),
             PropertySchema(name="width", kind="string", choices=(), default=None, description="Width of the cells for this column."),
         ),
         events=("select-all-changed",),
@@ -1632,19 +1637,13 @@ class VaadinGridSortColumn(Component):
                 default=None,
                 description="When true, the cells for this column will be rendered with the `role` attribute\nset as `rowheader`, instead of the `gridcell` role value used by default.\n\nWhen a column is set as row header, its cells will be announced by screen readers\nwhile navigating to help user identify the current row as uniquely as possible.",
             ),
-            PropertySchema(
-                name="text-align",
-                kind="string",
-                choices=(),
-                default=None,
-                description='Aligns the columns cell content horizontally.\nSupported values: "start", "center" and "end".',
-            ),
+            PropertySchema(name="text-align", kind="string", choices=(), default=None, description="Aligns the columns cell content horizontally."),
             PropertySchema(
                 name="width",
                 kind="string",
                 choices=(),
                 default=None,
-                description="Width of the cells for this column.\n\nPlease note that using the `em` length unit is discouraged as\nit might lead to misalignment issues if the header, body, and footer\ncells have different font sizes. Instead, use `rem` if you need\na length unit relative to the font size.",
+                description="Width of the cells for this column.\nSetting the property to `null` or `undefined` restores the default width.\n\nPlease note that using the `em` length unit is discouraged as\nit might lead to misalignment issues if the header, body, and footer\ncells have different font sizes. Instead, use `rem` if you need\na length unit relative to the font size.",
             ),
         ),
         events=("direction-changed",),
@@ -1719,13 +1718,7 @@ class VaadinGridSorter(Component):
             PropertySchema(
                 name="path", kind="string", choices=(), default=None, description="JS Path of the property in the item used for sorting the data."
             ),
-            PropertySchema(
-                name="theme",
-                kind="string",
-                choices=(),
-                default=None,
-                description="Space-separated theme variants, such as `primary` or `small`, which the element propagates to its parts.",
-            ),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
         ),
         events=("direction-changed", "sorter-changed"),
         slots=(),
@@ -1838,19 +1831,13 @@ class VaadinGridTreeColumn(Component):
                 default=None,
                 description="When true, the cells for this column will be rendered with the `role` attribute\nset as `rowheader`, instead of the `gridcell` role value used by default.\n\nWhen a column is set as row header, its cells will be announced by screen readers\nwhile navigating to help user identify the current row as uniquely as possible.",
             ),
-            PropertySchema(
-                name="text-align",
-                kind="string",
-                choices=(),
-                default=None,
-                description='Aligns the columns cell content horizontally.\nSupported values: "start", "center" and "end".',
-            ),
+            PropertySchema(name="text-align", kind="string", choices=(), default=None, description="Aligns the columns cell content horizontally."),
             PropertySchema(
                 name="width",
                 kind="string",
                 choices=(),
                 default=None,
-                description="Width of the cells for this column.\n\nPlease note that using the `em` length unit is discouraged as\nit might lead to misalignment issues if the header, body, and footer\ncells have different font sizes. Instead, use `rem` if you need\na length unit relative to the font size.",
+                description="Width of the cells for this column.\nSetting the property to `null` or `undefined` restores the default width.\n\nPlease note that using the `em` length unit is discouraged as\nit might lead to misalignment issues if the header, body, and footer\ncells have different font sizes. Instead, use `rem` if you need\na length unit relative to the font size.",
             ),
         ),
         events=(),
@@ -1924,13 +1911,7 @@ class VaadinGridTreeToggle(Component):
                 default=None,
                 description="Current level of the tree represented with a horizontal offset\nof the toggle button.",
             ),
-            PropertySchema(
-                name="theme",
-                kind="string",
-                choices=(),
-                default=None,
-                description="Space-separated theme variants, such as `primary` or `small`, which the element propagates to its parts.",
-            ),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
         ),
         events=("expanded-changed",),
         slots=(),
@@ -2039,6 +2020,14 @@ class VaadinGrid(Component):
                 description="Defines the locations within the Grid row where an element can be dropped.\n\nPossible values are:\n- `between`: The drop event can happen between Grid rows.\n- `on-top`: The drop event can happen on top of Grid rows.\n- `on-top-or-between`: The drop event can happen either on top of or between Grid rows.\n- `on-grid`: The drop event will not happen on any specific row, it will show the drop target outline around the whole grid.",
             ),
             PropertySchema(
+                name="i18n",
+                kind="json",
+                choices=(),
+                type_text="Object",
+                default=None,
+                description="The object used to localize this component. To change the default\nlocalization, replace this with an object that provides all properties, or\njust the individual properties you want to change.\n\nShould be overridden by subclasses to provide a custom JSDoc with the\ndefault I18N properties.",
+            ),
+            PropertySchema(
                 name="is-item-selectable",
                 kind="json",
                 choices=(),
@@ -2095,13 +2084,7 @@ class VaadinGrid(Component):
                 name="rows-draggable", kind="boolean", choices=(), default=None, description="Marks the grid's rows to be available for dragging."
             ),
             PropertySchema(name="size", kind="number", choices=(), default=None, description="The number of root-level items in the grid."),
-            PropertySchema(
-                name="theme",
-                kind="string",
-                choices=(),
-                default=None,
-                description="Space-separated theme variants, such as `primary` or `small`, which the element propagates to its parts.",
-            ),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
         ),
         fields=(
             PropertySchema(
@@ -2171,6 +2154,7 @@ class VaadinGrid(Component):
         drag_filter: Any = None,
         drop_filter: Any = None,
         drop_mode: str | None = None,
+        i18n: Any = None,
         is_item_selectable: Any = None,
         item_has_children_path: str | None = None,
         item_id_path: str | None = None,
@@ -2200,6 +2184,7 @@ class VaadinGrid(Component):
                 "drag-filter": drag_filter,
                 "drop-filter": drop_filter,
                 "drop-mode": drop_mode,
+                "i18n": i18n,
                 "is-item-selectable": is_item_selectable,
                 "item-has-children-path": item_has_children_path,
                 "item-id-path": item_id_path,
@@ -2263,13 +2248,7 @@ class VaadinNotification(Component):
                 default=None,
                 description="Custom function for rendering the content of the notification.\nReceives two arguments:\n\n- `root` The `<vaadin-notification-card>` DOM element. Append\n  your content to it.\n- `notification` The reference to the `<vaadin-notification>` element.",
             ),
-            PropertySchema(
-                name="theme",
-                kind="string",
-                choices=(),
-                default=None,
-                description="Space-separated theme variants, such as `primary` or `small`, which the element propagates to its parts.",
-            ),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
         ),
         events=("closed", "opened-changed"),
         slots=(),
@@ -2304,28 +2283,143 @@ class VaadinNotification(Component):
         )
 
 
+class VaadinSelectItem(Component):
+    """`<vaadin-select-item>` is a Web Component for creating `<vaadin-select>` items. ### Styling The following shadow DOM parts are available for styling: Part name | Description -------------|---------------- `checkmark` | The graphical checkmark shown for a selected item `content` | The element that wraps the slot The following state attributes are available for styling: Attribute | Description -------------|------------- `active` | Set when the item is pressed down, either with mouse, touch or the keyboard. `disabled` | Set when the item is disabled. `focus-ring` | Set when the item is focused using the keyboard. `focused` | Set when the item is focused. `selected` | Set when the item is selected The following custom CSS properties are available for styling: Custom CSS property | :----------------------------------| | `--vaadin-item-border-radius` | | `--vaadin-item-checkmark-color` | | `--vaadin-item-gap` | | `--vaadin-item-height` | | `--vaadin-item-padding` | | `--vaadin-item-text-align` | See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation."""
+
+    tag = "vaadin-select-item"
+    schema = ComponentSchema(
+        tag="vaadin-select-item",
+        class_name="VaadinSelectItem",
+        summary="`<vaadin-select-item>` is a Web Component for creating `<vaadin-select>` items.\n\n### Styling\n\nThe following shadow DOM parts are available for styling:\n\nPart name    | Description\n-------------|----------------\n`checkmark`  | The graphical checkmark shown for a selected item\n`content`    | The element that wraps the slot\n\nThe following state attributes are available for styling:\n\nAttribute    | Description\n-------------|-------------\n`active`     | Set when the item is pressed down, either with mouse, touch or the keyboard.\n`disabled`   | Set when the item is disabled.\n`focus-ring` | Set when the item is focused using the keyboard.\n`focused`    | Set when the item is focused.\n`selected`   | Set when the item is selected\n\nThe following custom CSS properties are available for styling:\n\nCustom CSS property                |\n:----------------------------------|\n| `--vaadin-item-border-radius`    |\n| `--vaadin-item-checkmark-color`  |\n| `--vaadin-item-gap`              |\n| `--vaadin-item-height`           |\n| `--vaadin-item-padding`          |\n| `--vaadin-item-text-align`       |\n\nSee [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.",
+        props=(
+            PropertySchema(
+                name="disabled", kind="boolean", choices=(), default=None, description="If true, the user cannot interact with this element."
+            ),
+            PropertySchema(name="selected", kind="boolean", choices=(), default=None, description="If true, the item is in selected state."),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
+        ),
+        fields=(
+            PropertySchema(
+                name="label",
+                kind="string",
+                choices=(),
+                default=None,
+                description="String that can be set to visually represent the selected item in `vaadin-select`.",
+            ),
+        ),
+        events=(),
+        slots=(),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        disabled: bool | None = None,
+        selected: bool | None = None,
+        theme: str | None = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "disabled": disabled,
+                "selected": selected,
+                "theme": theme,
+            },
+            **props,
+        )
+
+
+class VaadinSelectListBox(Component):
+    """`<vaadin-select-list-box>` is a Web Component for wrapping `<vaadin-select>` items. ```html <vaadin-select> <vaadin-select-list-box slot="overlay"> <vaadin-select-item value="foo">Foo</vaadin-select-item> <vaadin-select-item value="bar">Bar</vaadin-select-item> </vaadin-select-list-box> </vaadin-select> ``` ### Styling The following shadow DOM parts are available for styling: Part name | Description ------------------|------------------------ `items` | The items container See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation."""
+
+    tag = "vaadin-select-list-box"
+    schema = ComponentSchema(
+        tag="vaadin-select-list-box",
+        class_name="VaadinSelectListBox",
+        summary='`<vaadin-select-list-box>` is a Web Component for wrapping `<vaadin-select>` items.\n\n```html\n<vaadin-select>\n  <vaadin-select-list-box slot="overlay">\n    <vaadin-select-item value="foo">Foo</vaadin-select-item>\n    <vaadin-select-item value="bar">Bar</vaadin-select-item>\n  </vaadin-select-list-box>\n</vaadin-select>\n```\n\n### Styling\n\nThe following shadow DOM parts are available for styling:\n\nPart name         | Description\n------------------|------------------------\n`items`           | The items container\n\nSee [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.',
+        props=(
+            PropertySchema(
+                name="disabled",
+                kind="boolean",
+                choices=(),
+                default=None,
+                description="If true, the user cannot interact with this element.\nWhen the element is disabled, the selected item is\nnot updated when `selected` property is changed.",
+            ),
+            PropertySchema(
+                name="orientation",
+                kind="string",
+                choices=(),
+                default=None,
+                description="Define how items are disposed in the dom.\nPossible values are: `horizontal|vertical`.\nIt also changes navigation keys from left/right to up/down.",
+            ),
+            PropertySchema(
+                name="selected",
+                kind="number",
+                choices=(),
+                default=None,
+                description="The index of the item selected in the items array.\nNote: Not updated when used in `multiple` selection mode.",
+            ),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
+        ),
+        events=(),
+        slots=(),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        disabled: bool | None = None,
+        orientation: str | None = None,
+        selected: float | None = None,
+        theme: str | None = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "disabled": disabled,
+                "orientation": orientation,
+                "selected": selected,
+                "theme": theme,
+            },
+            **props,
+        )
+
+
 class VaadinSelect(Component):
-    """`<vaadin-select>` is a Web Component for selecting values from a list of items. ### Items Use the `items` property to define possible options for the select: ```html <vaadin-select id="select"></vaadin-select> ``` ```js const select = document.querySelector('#select'); select.items = [ { label: 'Most recent first', value: 'recent' }, { component: 'hr' }, { label: 'Rating: low to high', value: 'rating-asc', className: 'asc' }, { label: 'Rating: high to low', value: 'rating-desc', className: 'desc' }, { component: 'hr' }, { label: 'Price: low to high', value: 'price-asc', disabled: true }, { label: 'Price: high to low', value: 'price-desc', disabled: true } ]; ``` ### Rendering Alternatively, the content of the select can be populated by using the renderer callback function. The renderer function provides `root`, `select` arguments. Generate DOM content, append it to the `root` element and control the state of the host element by accessing `select`. ```js const select = document.querySelector('#select'); select.renderer = function(root, select) { const listBox = document.createElement('vaadin-list-box'); // append 3 <vaadin-item> elements ['Jose', 'Manolo', 'Pedro'].forEach(function(name) { const item = document.createElement('vaadin-item'); item.textContent = name; item.setAttribute('label', name) listBox.appendChild(item); }); // update the content root.appendChild(listBox); }; ``` Renderer is called on initialization of new select and on its opening. DOM generated during the renderer call can be reused in the next renderer call and will be provided with the `root` argument. On first call it will be empty. * Hint: By setting the `label` property of inner vaadin-items you will be able to change the visual representation of the selected value in the input part. ### Styling The following shadow DOM parts are available for styling: Part name | Description ---------------------|---------------- `label` | The label element `input-field` | The element that wraps prefix, value and toggle button `field-button` | Set on the toggle button `error-message` | The error message element `helper-text` | The helper text element wrapper `required-indicator` | The `required` state indicator element `toggle-button` | The toggle button `backdrop` | Backdrop of the overlay `overlay` | The overlay container `content` | The overlay content The following state attributes are available for styling: Attribute | Description ---------------------|--------------------------------- `disabled` | Set when the element is disabled `has-value` | Set when the element has a value `has-label` | Set when the element has a label `has-helper` | Set when the element has helper text or slot `has-error-message` | Set when the element has an error message `invalid` | Set when the element is invalid `focused` | Set when the element is focused `focus-ring` | Set when the element is keyboard focused `readonly` | Set when the element is readonly `opened` | Set when the overlay is opened `phone` | Set when the overlay is shown in phone mode The following custom CSS properties are available for styling: Custom CSS property | :--------------------------------------------------| | `--vaadin-field-default-width` | | `--vaadin-input-field-background` | | `--vaadin-input-field-border-color` | | `--vaadin-input-field-border-radius` | | `--vaadin-input-field-border-width` | | `--vaadin-input-field-bottom-end-radius` | | `--vaadin-input-field-bottom-start-radius` | | `--vaadin-input-field-button-text-color` | | `--vaadin-input-field-container-gap` | | `--vaadin-input-field-disabled-background` | | `--vaadin-input-field-disabled-text-color` | | `--vaadin-input-field-error-color` | | `--vaadin-input-field-error-font-size` | | `--vaadin-input-field-error-font-weight` | | `--vaadin-input-field-error-line-height` | | `--vaadin-input-field-gap` | | `--vaadin-input-field-helper-color` | | `--vaadin-input-field-helper-font-size` | | `--vaadin-input-field-helper-font-weight` | | `--vaadin-input-field-helper-line-height` | | `--vaadin-input-field-label-color` | | `--vaadin-input-field-label-font-size` | | `--vaadin-input-field-label-font-weight` | | `--vaadin-input-field-label-line-height` | | `--vaadin-input-field-padding` | | `--vaadin-input-field-placeholder-color` | | `--vaadin-input-field-required-indicator` | | `--vaadin-input-field-required-indicator-color` | | `--vaadin-input-field-top-end-radius` | | `--vaadin-input-field-top-start-radius` | | `--vaadin-input-field-value-color` | | `--vaadin-input-field-value-font-size` | | `--vaadin-input-field-value-font-weight` | | `--vaadin-input-field-value-line-height` | | `--vaadin-item-overlay-padding` | | `--vaadin-select-overlay-width` | ### Internal components In addition to `<vaadin-select>` itself, the following internal components are themable: - `<vaadin-select-value-button>` - has the same API as [`<vaadin-button>`](#/elements/vaadin-button). - `<vaadin-select-list-box>` - has the same API as [`<vaadin-list-box>`](#/elements/vaadin-list-box). - `<vaadin-select-item>` - has the same API as [`<vaadin-item>`](#/elements/vaadin-item). See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation."""
+    """`<vaadin-select>` is a Web Component for selecting values from a list of items. ### Items Use the `items` property to define possible options for the select: ```html <vaadin-select id="select"></vaadin-select> ``` ```js const select = document.querySelector('#select'); select.items = [ { label: 'Most recent first', value: 'recent' }, { component: 'hr' }, { label: 'Rating: low to high', value: 'rating-asc', className: 'asc' }, { label: 'Rating: high to low', value: 'rating-desc', className: 'desc' }, { component: 'hr' }, { label: 'Price: low to high', value: 'price-asc', disabled: true }, { label: 'Price: high to low', value: 'price-desc', disabled: true } ]; ``` ### Rendering Alternatively, the content of the select can be populated by using a slotted `<vaadin-select-list-box>` with `<vaadin-select-item>` children: ```html <vaadin-select> <vaadin-select-list-box slot="overlay"> <vaadin-select-item value="recent">Most recent first</vaadin-select-item> <vaadin-select-item value="rating-asc">Rating: low to high</vaadin-select-item> <vaadin-select-item value="rating-desc">Rating: high to low</vaadin-select-item> </vaadin-select-list-box> </vaadin-select> ``` * Hint: By setting the `label` property of inner vaadin-items you will be able to change the visual representation of the selected value in the input part. #### Renderer (deprecated) The content of the select can also be populated by using the renderer callback function, although this approach is deprecated in favor of the `items` property or a slotted `<vaadin-select-list-box>`. The renderer function provides `root`, `select` arguments. Generate DOM content, append it to the `root` element and control the state of the host element by accessing `select`. ```js const select = document.querySelector('#select'); select.renderer = function(root, select) { const listBox = document.createElement('vaadin-list-box'); // append 3 <vaadin-item> elements ['Jose', 'Manolo', 'Pedro'].forEach(function(name) { const item = document.createElement('vaadin-item'); item.textContent = name; item.setAttribute('label', name) listBox.appendChild(item); }); // update the content root.appendChild(listBox); }; ``` Renderer is called on initialization of new select and on its opening. DOM generated during the renderer call can be reused in the next renderer call and will be provided with the `root` argument. On first call it will be empty. ### Styling The following shadow DOM parts are available for styling: Part name | Description ---------------------|---------------- `label` | The label element `input-field` | The element that wraps prefix, value and toggle button `field-button` | Set on the toggle button `error-message` | The error message element `helper-text` | The helper text element wrapper `required-indicator` | The `required` state indicator element `toggle-button` | The toggle button `backdrop` | Backdrop of the overlay `overlay` | The overlay container `content` | The overlay content The following state attributes are available for styling: Attribute | Description ---------------------|--------------------------------- `disabled` | Set when the element is disabled `has-value` | Set when the element has a value `has-label` | Set when the element has a label `has-helper` | Set when the element has helper text or slot `has-error-message` | Set when the element has an error message `invalid` | Set when the element is invalid `focused` | Set when the element is focused `focus-ring` | Set when the element is keyboard focused `readonly` | Set when the element is readonly `opened` | Set when the overlay is opened `phone` | Set when the overlay is shown in phone mode The following custom CSS properties are available for styling: Custom CSS property | :--------------------------------------------------| | `--vaadin-field-default-width` | | `--vaadin-input-field-background` | | `--vaadin-input-field-border-color` | | `--vaadin-input-field-border-radius` | | `--vaadin-input-field-border-width` | | `--vaadin-input-field-bottom-end-radius` | | `--vaadin-input-field-bottom-start-radius` | | `--vaadin-input-field-button-text-color` | | `--vaadin-input-field-container-gap` | | `--vaadin-input-field-disabled-background` | | `--vaadin-input-field-disabled-text-color` | | `--vaadin-input-field-error-color` | | `--vaadin-input-field-error-font-size` | | `--vaadin-input-field-error-font-weight` | | `--vaadin-input-field-error-line-height` | | `--vaadin-input-field-gap` | | `--vaadin-input-field-helper-color` | | `--vaadin-input-field-helper-font-size` | | `--vaadin-input-field-helper-font-weight` | | `--vaadin-input-field-helper-line-height` | | `--vaadin-input-field-label-color` | | `--vaadin-input-field-label-font-size` | | `--vaadin-input-field-label-font-weight` | | `--vaadin-input-field-label-line-height` | | `--vaadin-input-field-padding` | | `--vaadin-input-field-placeholder-color` | | `--vaadin-input-field-required-indicator` | | `--vaadin-input-field-required-indicator-color` | | `--vaadin-input-field-top-end-radius` | | `--vaadin-input-field-top-start-radius` | | `--vaadin-input-field-value-color` | | `--vaadin-input-field-value-font-size` | | `--vaadin-input-field-value-font-weight` | | `--vaadin-input-field-value-line-height` | | `--vaadin-item-overlay-padding` | | `--vaadin-select-overlay-width` | ### Internal components In addition to `<vaadin-select>` itself, the following internal components are used and themable: - `<vaadin-select-value-button>` - has the same API as [`<vaadin-button>`](#/elements/vaadin-button). - [`<vaadin-select-list-box>`](#/elements/vaadin-select-list-box) - a list-box element. - [`<vaadin-select-item>`](#/elements/vaadin-select-item) - an item element. See [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation."""
 
     tag = "vaadin-select"
     schema = ComponentSchema(
         tag="vaadin-select",
         class_name="VaadinSelect",
-        summary="`<vaadin-select>` is a Web Component for selecting values from a list of items.\n\n### Items\n\nUse the `items` property to define possible options for the select:\n\n```html\n<vaadin-select id=\"select\"></vaadin-select>\n```\n```js\nconst select = document.querySelector('#select');\nselect.items = [\n  { label: 'Most recent first', value: 'recent' },\n  { component: 'hr' },\n  { label: 'Rating: low to high', value: 'rating-asc', className: 'asc' },\n  { label: 'Rating: high to low', value: 'rating-desc', className: 'desc' },\n  { component: 'hr' },\n  { label: 'Price: low to high', value: 'price-asc', disabled: true },\n  { label: 'Price: high to low', value: 'price-desc', disabled: true }\n];\n```\n\n### Rendering\n\nAlternatively, the content of the select can be populated by using the renderer callback function.\n\nThe renderer function provides `root`, `select` arguments.\nGenerate DOM content, append it to the `root` element and control the state\nof the host element by accessing `select`.\n\n```js\nconst select = document.querySelector('#select');\nselect.renderer = function(root, select) {\n  const listBox = document.createElement('vaadin-list-box');\n  // append 3 <vaadin-item> elements\n  ['Jose', 'Manolo', 'Pedro'].forEach(function(name) {\n    const item = document.createElement('vaadin-item');\n    item.textContent = name;\n    item.setAttribute('label', name)\n    listBox.appendChild(item);\n  });\n\n  // update the content\n  root.appendChild(listBox);\n};\n```\n\nRenderer is called on initialization of new select and on its opening.\nDOM generated during the renderer call can be reused\nin the next renderer call and will be provided with the `root` argument.\nOn first call it will be empty.\n\n* Hint: By setting the `label` property of inner vaadin-items you will\nbe able to change the visual representation of the selected value in the input part.\n\n### Styling\n\nThe following shadow DOM parts are available for styling:\n\nPart name            | Description\n---------------------|----------------\n`label`              | The label element\n`input-field`        | The element that wraps prefix, value and toggle button\n`field-button`       | Set on the toggle button\n`error-message`      | The error message element\n`helper-text`        | The helper text element wrapper\n`required-indicator` | The `required` state indicator element\n`toggle-button`      | The toggle button\n`backdrop`           | Backdrop of the overlay\n`overlay`            | The overlay container\n`content`            | The overlay content\n\nThe following state attributes are available for styling:\n\nAttribute            | Description\n---------------------|---------------------------------\n`disabled`           | Set when the element is disabled\n`has-value`          | Set when the element has a value\n`has-label`          | Set when the element has a label\n`has-helper`         | Set when the element has helper text or slot\n`has-error-message`  | Set when the element has an error message\n`invalid`            | Set when the element is invalid\n`focused`            | Set when the element is focused\n`focus-ring`         | Set when the element is keyboard focused\n`readonly`           | Set when the element is readonly\n`opened`             | Set when the overlay is opened\n`phone`              | Set when the overlay is shown in phone mode\n\nThe following custom CSS properties are available for styling:\n\nCustom CSS property                                |\n:--------------------------------------------------|\n| `--vaadin-field-default-width`                   |\n| `--vaadin-input-field-background`                |\n| `--vaadin-input-field-border-color`              |\n| `--vaadin-input-field-border-radius`             |\n| `--vaadin-input-field-border-width`              |\n| `--vaadin-input-field-bottom-end-radius`         |\n| `--vaadin-input-field-bottom-start-radius`       |\n| `--vaadin-input-field-button-text-color`         |\n| `--vaadin-input-field-container-gap`             |\n| `--vaadin-input-field-disabled-background`       |\n| `--vaadin-input-field-disabled-text-color`       |\n| `--vaadin-input-field-error-color`               |\n| `--vaadin-input-field-error-font-size`           |\n| `--vaadin-input-field-error-font-weight`         |\n| `--vaadin-input-field-error-line-height`         |\n| `--vaadin-input-field-gap`                       |\n| `--vaadin-input-field-helper-color`              |\n| `--vaadin-input-field-helper-font-size`          |\n| `--vaadin-input-field-helper-font-weight`        |\n| `--vaadin-input-field-helper-line-height`        |\n| `--vaadin-input-field-label-color`               |\n| `--vaadin-input-field-label-font-size`           |\n| `--vaadin-input-field-label-font-weight`         |\n| `--vaadin-input-field-label-line-height`         |\n| `--vaadin-input-field-padding`                   |\n| `--vaadin-input-field-placeholder-color`         |\n| `--vaadin-input-field-required-indicator`        |\n| `--vaadin-input-field-required-indicator-color`  |\n| `--vaadin-input-field-top-end-radius`            |\n| `--vaadin-input-field-top-start-radius`          |\n| `--vaadin-input-field-value-color`               |\n| `--vaadin-input-field-value-font-size`           |\n| `--vaadin-input-field-value-font-weight`         |\n| `--vaadin-input-field-value-line-height`         |\n| `--vaadin-item-overlay-padding`                  |\n| `--vaadin-select-overlay-width`                  |\n\n### Internal components\n\nIn addition to `<vaadin-select>` itself, the following internal\ncomponents are themable:\n\n- `<vaadin-select-value-button>` - has the same API as [`<vaadin-button>`](#/elements/vaadin-button).\n- `<vaadin-select-list-box>` - has the same API as [`<vaadin-list-box>`](#/elements/vaadin-list-box).\n- `<vaadin-select-item>` - has the same API as [`<vaadin-item>`](#/elements/vaadin-item).\n\nSee [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.",
+        summary="`<vaadin-select>` is a Web Component for selecting values from a list of items.\n\n### Items\n\nUse the `items` property to define possible options for the select:\n\n```html\n<vaadin-select id=\"select\"></vaadin-select>\n```\n```js\nconst select = document.querySelector('#select');\nselect.items = [\n  { label: 'Most recent first', value: 'recent' },\n  { component: 'hr' },\n  { label: 'Rating: low to high', value: 'rating-asc', className: 'asc' },\n  { label: 'Rating: high to low', value: 'rating-desc', className: 'desc' },\n  { component: 'hr' },\n  { label: 'Price: low to high', value: 'price-asc', disabled: true },\n  { label: 'Price: high to low', value: 'price-desc', disabled: true }\n];\n```\n\n### Rendering\n\nAlternatively, the content of the select can be populated by using a slotted `<vaadin-select-list-box>`\nwith `<vaadin-select-item>` children:\n\n```html\n<vaadin-select>\n  <vaadin-select-list-box slot=\"overlay\">\n    <vaadin-select-item value=\"recent\">Most recent first</vaadin-select-item>\n    <vaadin-select-item value=\"rating-asc\">Rating: low to high</vaadin-select-item>\n    <vaadin-select-item value=\"rating-desc\">Rating: high to low</vaadin-select-item>\n  </vaadin-select-list-box>\n</vaadin-select>\n```\n\n* Hint: By setting the `label` property of inner vaadin-items you will\nbe able to change the visual representation of the selected value in the input part.\n\n#### Renderer (deprecated)\n\nThe content of the select can also be populated by using the renderer callback function, although\nthis approach is deprecated in favor of the `items` property or a slotted `<vaadin-select-list-box>`.\n\nThe renderer function provides `root`, `select` arguments.\nGenerate DOM content, append it to the `root` element and control the state\nof the host element by accessing `select`.\n\n```js\nconst select = document.querySelector('#select');\nselect.renderer = function(root, select) {\n  const listBox = document.createElement('vaadin-list-box');\n  // append 3 <vaadin-item> elements\n  ['Jose', 'Manolo', 'Pedro'].forEach(function(name) {\n    const item = document.createElement('vaadin-item');\n    item.textContent = name;\n    item.setAttribute('label', name)\n    listBox.appendChild(item);\n  });\n\n  // update the content\n  root.appendChild(listBox);\n};\n```\n\nRenderer is called on initialization of new select and on its opening.\nDOM generated during the renderer call can be reused\nin the next renderer call and will be provided with the `root` argument.\nOn first call it will be empty.\n\n### Styling\n\nThe following shadow DOM parts are available for styling:\n\nPart name            | Description\n---------------------|----------------\n`label`              | The label element\n`input-field`        | The element that wraps prefix, value and toggle button\n`field-button`       | Set on the toggle button\n`error-message`      | The error message element\n`helper-text`        | The helper text element wrapper\n`required-indicator` | The `required` state indicator element\n`toggle-button`      | The toggle button\n`backdrop`           | Backdrop of the overlay\n`overlay`            | The overlay container\n`content`            | The overlay content\n\nThe following state attributes are available for styling:\n\nAttribute            | Description\n---------------------|---------------------------------\n`disabled`           | Set when the element is disabled\n`has-value`          | Set when the element has a value\n`has-label`          | Set when the element has a label\n`has-helper`         | Set when the element has helper text or slot\n`has-error-message`  | Set when the element has an error message\n`invalid`            | Set when the element is invalid\n`focused`            | Set when the element is focused\n`focus-ring`         | Set when the element is keyboard focused\n`readonly`           | Set when the element is readonly\n`opened`             | Set when the overlay is opened\n`phone`              | Set when the overlay is shown in phone mode\n\nThe following custom CSS properties are available for styling:\n\nCustom CSS property                                |\n:--------------------------------------------------|\n| `--vaadin-field-default-width`                   |\n| `--vaadin-input-field-background`                |\n| `--vaadin-input-field-border-color`              |\n| `--vaadin-input-field-border-radius`             |\n| `--vaadin-input-field-border-width`              |\n| `--vaadin-input-field-bottom-end-radius`         |\n| `--vaadin-input-field-bottom-start-radius`       |\n| `--vaadin-input-field-button-text-color`         |\n| `--vaadin-input-field-container-gap`             |\n| `--vaadin-input-field-disabled-background`       |\n| `--vaadin-input-field-disabled-text-color`       |\n| `--vaadin-input-field-error-color`               |\n| `--vaadin-input-field-error-font-size`           |\n| `--vaadin-input-field-error-font-weight`         |\n| `--vaadin-input-field-error-line-height`         |\n| `--vaadin-input-field-gap`                       |\n| `--vaadin-input-field-helper-color`              |\n| `--vaadin-input-field-helper-font-size`          |\n| `--vaadin-input-field-helper-font-weight`        |\n| `--vaadin-input-field-helper-line-height`        |\n| `--vaadin-input-field-label-color`               |\n| `--vaadin-input-field-label-font-size`           |\n| `--vaadin-input-field-label-font-weight`         |\n| `--vaadin-input-field-label-line-height`         |\n| `--vaadin-input-field-padding`                   |\n| `--vaadin-input-field-placeholder-color`         |\n| `--vaadin-input-field-required-indicator`        |\n| `--vaadin-input-field-required-indicator-color`  |\n| `--vaadin-input-field-top-end-radius`            |\n| `--vaadin-input-field-top-start-radius`          |\n| `--vaadin-input-field-value-color`               |\n| `--vaadin-input-field-value-font-size`           |\n| `--vaadin-input-field-value-font-weight`         |\n| `--vaadin-input-field-value-line-height`         |\n| `--vaadin-item-overlay-padding`                  |\n| `--vaadin-select-overlay-width`                  |\n\n### Internal components\n\nIn addition to `<vaadin-select>` itself, the following internal components are used\nand themable:\n\n- `<vaadin-select-value-button>` - has the same API as [`<vaadin-button>`](#/elements/vaadin-button).\n- [`<vaadin-select-list-box>`](#/elements/vaadin-select-list-box) - a list-box element.\n- [`<vaadin-select-item>`](#/elements/vaadin-select-item) - an item element.\n\nSee [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.",
         props=(
+            PropertySchema(
+                name="accessible-description-ref",
+                kind="string",
+                choices=(),
+                default=None,
+                description="A space-separated list of IDs referencing the elements that\ndescribe the component for screen reader users. The referenced\nelements are announced in addition to the helper text and\nthe error message.",
+            ),
             PropertySchema(
                 name="accessible-name",
                 kind="string",
                 choices=(),
                 default=None,
-                description="String used to label the component to screen reader users.",
+                description="String used to label the component for screen reader users.",
             ),
             PropertySchema(
                 name="accessible-name-ref",
                 kind="string",
                 choices=(),
                 default=None,
-                description="Id of the element used as label of the component to screen reader users.",
+                description="A space-separated list of IDs referencing the elements that\nlabel the component for screen reader users.",
             ),
             PropertySchema(
                 name="autofocus",
@@ -2382,6 +2476,7 @@ class VaadinSelect(Component):
                 description="Custom function for rendering the content of the `<vaadin-select>`.\nReceives two arguments:\n\n- `root` The internal container DOM element. Append your content to it.\n- `select` The reference to the `<vaadin-select>` element.",
             ),
             PropertySchema(name="required", kind="boolean", choices=(), default=None, description="Specifies that the user must fill in a value."),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
             PropertySchema(
                 name="value",
                 kind="string",
@@ -2389,20 +2484,13 @@ class VaadinSelect(Component):
                 default=None,
                 description="The `value` property of the selected item, or an empty string\nif no item is selected.\nOn change or initialization, the component finds the item which matches the\nvalue and displays it.\nIf no value is provided to the component, it selects the first item without\nvalue or empty value.\nHint: If you do not want to select any item by default, you can either set all\nthe values of inner vaadin-items, or set the vaadin-select value to\nan inexistent value in the items list.",
             ),
-            PropertySchema(
-                name="theme",
-                kind="string",
-                choices=(),
-                default=None,
-                description="Space-separated theme variants, such as `primary` or `small`, which the element propagates to its parts.",
-            ),
         ),
         fields=(
             PropertySchema(
                 name="items",
                 kind="json",
                 choices=(),
-                type_text="Array<SelectItem>",
+                type_text="Array<SelectItemData>",
                 default=None,
                 description="An array containing items that will be rendered as the options of the select.\n\n#### Example\n```js\nselect.items = [\n  { label: 'Most recent first', value: 'recent' },\n  { component: 'hr' },\n  { label: 'Rating: low to high', value: 'rating-asc', className: 'asc' },\n  { label: 'Rating: high to low', value: 'rating-desc', className: 'desc' },\n  { component: 'hr' },\n  { label: 'Price: low to high', value: 'price-asc', disabled: true },\n  { label: 'Price: high to low', value: 'price-desc', disabled: true }\n];\n```\n\nNote: each item is rendered by default as the internal `<vaadin-select-item>` that is an extension of `<vaadin-item>`.\nTo render the item with a custom component, provide a tag name by the `component` property.",
             ),
@@ -2415,6 +2503,7 @@ class VaadinSelect(Component):
         self,
         *children: Child,
         key: str | None = None,
+        accessible_description_ref: str | None = None,
         accessible_name: str | None = None,
         accessible_name_ref: str | None = None,
         autofocus: bool | None = None,
@@ -2431,14 +2520,15 @@ class VaadinSelect(Component):
         readonly: bool | None = None,
         renderer: Any = None,
         required: bool | None = None,
-        value: str | None = None,
         theme: str | None = None,
+        value: str | None = None,
         **props: Any,
     ) -> None:
         super().__init__(
             *children,
             key=key,
             props={
+                "accessible-description-ref": accessible_description_ref,
                 "accessible-name": accessible_name,
                 "accessible-name-ref": accessible_name_ref,
                 "autofocus": autofocus,
@@ -2455,8 +2545,8 @@ class VaadinSelect(Component):
                 "readonly": readonly,
                 "renderer": renderer,
                 "required": required,
-                "value": value,
                 "theme": theme,
+                "value": value,
             },
             **props,
         )
@@ -2475,13 +2565,7 @@ class VaadinTab(Component):
                 name="disabled", kind="boolean", choices=(), default=None, description="If true, the user cannot interact with this element."
             ),
             PropertySchema(name="selected", kind="boolean", choices=(), default=None, description="If true, the item is in selected state."),
-            PropertySchema(
-                name="theme",
-                kind="string",
-                choices=(),
-                default=None,
-                description="Space-separated theme variants, such as `primary` or `small`, which the element propagates to its parts.",
-            ),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
         ),
         events=(),
         slots=(),
@@ -2532,13 +2616,7 @@ class VaadinTabs(Component):
                 description="Set tabs disposition. Possible values are `horizontal|vertical`",
             ),
             PropertySchema(name="selected", kind="number", choices=(), default=None, description="The index of the selected tab."),
-            PropertySchema(
-                name="theme",
-                kind="string",
-                choices=(),
-                default=None,
-                description="Space-separated theme variants, such as `primary` or `small`, which the element propagates to its parts.",
-            ),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
         ),
         events=("items-changed", "selected-changed"),
         slots=(),
@@ -2577,18 +2655,25 @@ class VaadinTextField(Component):
         summary='`<vaadin-text-field>` is a web component that allows the user to input and edit text.\n\n```html\n<vaadin-text-field label="First Name"></vaadin-text-field>\n```\n\n### Prefixes and suffixes\n\nThese are child elements of a `<vaadin-text-field>` that are displayed\ninline with the input, before or after.\nIn order for an element to be considered as a prefix, it must have the slot\nattribute set to `prefix` (and similarly for `suffix`).\n\n```html\n<vaadin-text-field label="Email address">\n  <div slot="prefix">Sent to:</div>\n  <div slot="suffix">@vaadin.com</div>\n</vaadin-text-field>\n```\n\n### Styling\n\nThe following shadow DOM parts are available for styling:\n\nPart name            | Description\n---------------------|----------------\n`label`              | The label element\n`input-field`        | The element that wraps prefix, value and suffix\n`field-button`       | Set on the clear button\n`clear-button`       | The clear button\n`error-message`      | The error message element\n`helper-text`        | The helper text element wrapper\n`required-indicator` | The `required` state indicator element\n\nThe following state attributes are available for styling:\n\nAttribute            | Description\n---------------------|---------------------------------\n`disabled`           | Set when the element is disabled\n`has-value`          | Set when the element has a value\n`has-label`          | Set when the element has a label\n`has-helper`         | Set when the element has helper text or slot\n`has-error-message`  | Set when the element has an error message\n`has-tooltip`        | Set when the element has a slotted tooltip\n`invalid`            | Set when the element is invalid\n`input-prevented`    | Temporarily set when invalid input is prevented\n`focused`            | Set when the element is focused\n`focus-ring`         | Set when the element is keyboard focused\n`readonly`           | Set when the element is readonly\n\nNote, the `input-prevented` state attribute is only supported when `allowedCharPattern` is set.\n\nThe following custom CSS properties are available for styling:\n\nCustom CSS property                                |\n:--------------------------------------------------|\n| `--vaadin-field-default-width`                   |\n| `--vaadin-input-field-background`                |\n| `--vaadin-input-field-border-color`              |\n| `--vaadin-input-field-border-radius`             |\n| `--vaadin-input-field-border-width`              |\n| `--vaadin-input-field-bottom-end-radius`         |\n| `--vaadin-input-field-bottom-start-radius`       |\n| `--vaadin-input-field-button-text-color`         |\n| `--vaadin-input-field-container-gap`             |\n| `--vaadin-input-field-disabled-background`       |\n| `--vaadin-input-field-disabled-text-color`       |\n| `--vaadin-input-field-error-color`               |\n| `--vaadin-input-field-error-font-size`           |\n| `--vaadin-input-field-error-font-weight`         |\n| `--vaadin-input-field-error-line-height`         |\n| `--vaadin-input-field-gap`                       |\n| `--vaadin-input-field-helper-color`              |\n| `--vaadin-input-field-helper-font-size`          |\n| `--vaadin-input-field-helper-font-weight`        |\n| `--vaadin-input-field-helper-line-height`        |\n| `--vaadin-input-field-label-color`               |\n| `--vaadin-input-field-label-font-size`           |\n| `--vaadin-input-field-label-font-weight`         |\n| `--vaadin-input-field-label-line-height`         |\n| `--vaadin-input-field-padding`                   |\n| `--vaadin-input-field-placeholder-color`         |\n| `--vaadin-input-field-required-indicator`        |\n| `--vaadin-input-field-required-indicator-color`  |\n| `--vaadin-input-field-top-end-radius`            |\n| `--vaadin-input-field-top-start-radius`          |\n| `--vaadin-input-field-value-color`               |\n| `--vaadin-input-field-value-font-size`           |\n| `--vaadin-input-field-value-font-weight`         |\n| `--vaadin-input-field-value-line-height`         |\n\nSee [Styling Components](https://vaadin.com/docs/latest/styling/styling-components) documentation.',
         props=(
             PropertySchema(
+                name="accessible-description-ref",
+                kind="string",
+                choices=(),
+                default=None,
+                description="A space-separated list of IDs referencing the elements that\ndescribe the component for screen reader users. The referenced\nelements are announced in addition to the helper text and\nthe error message.",
+            ),
+            PropertySchema(
                 name="accessible-name",
                 kind="string",
                 choices=(),
                 default=None,
-                description="String used to label the component to screen reader users.",
+                description="String used to label the component for screen reader users.",
             ),
             PropertySchema(
                 name="accessible-name-ref",
                 kind="string",
                 choices=(),
                 default=None,
-                description="Id of the element used as label of the component to screen reader users.",
+                description="A space-separated list of IDs referencing the elements that\nlabel the component for screen reader users.",
             ),
             PropertySchema(
                 name="allowed-char-pattern",
@@ -2644,6 +2729,13 @@ class VaadinTextField(Component):
             ),
             PropertySchema(name="error-message", kind="string", choices=(), default=None, description="Error to show when the field is invalid."),
             PropertySchema(name="helper-text", kind="string", choices=(), default=None, description="String used for the helper text."),
+            PropertySchema(
+                name="inputmode",
+                kind="string",
+                choices=(),
+                default=None,
+                description="A hint to the browser about the type of virtual keyboard to display\nwhen the user interacts with the field on a mobile device.\nList of available options at:\nhttps://developer.mozilla.org/en/docs/Web/HTML/Global_attributes/inputmode",
+            ),
             PropertySchema(name="invalid", kind="boolean", choices=(), default=None, description="Set to true when the field is invalid."),
             PropertySchema(
                 name="label",
@@ -2688,6 +2780,7 @@ class VaadinTextField(Component):
                 name="readonly", kind="boolean", choices=(), default=None, description="When present, it specifies that the field is read-only."
             ),
             PropertySchema(name="required", kind="boolean", choices=(), default=None, description="Specifies that the user must fill in a value."),
+            PropertySchema(name="theme", kind="string", choices=(), default=None, description="The theme variants to apply to the component."),
             PropertySchema(
                 name="title",
                 kind="string",
@@ -2696,13 +2789,6 @@ class VaadinTextField(Component):
                 description="The text usually displayed in a tooltip popup when the mouse is over the field.",
             ),
             PropertySchema(name="value", kind="string", choices=(), default=None, description="The value of the field."),
-            PropertySchema(
-                name="theme",
-                kind="string",
-                choices=(),
-                default=None,
-                description="Space-separated theme variants, such as `primary` or `small`, which the element propagates to its parts.",
-            ),
         ),
         events=("change", "input", "invalid-changed", "validated", "value-changed"),
         slots=(),
@@ -2712,6 +2798,7 @@ class VaadinTextField(Component):
         self,
         *children: Child,
         key: str | None = None,
+        accessible_description_ref: str | None = None,
         accessible_name: str | None = None,
         accessible_name_ref: str | None = None,
         allowed_char_pattern: str | None = None,
@@ -2724,6 +2811,7 @@ class VaadinTextField(Component):
         disabled: bool | None = None,
         error_message: str | None = None,
         helper_text: str | None = None,
+        inputmode: str | None = None,
         invalid: bool | None = None,
         label: str | None = None,
         manual_validation: bool | None = None,
@@ -2734,15 +2822,16 @@ class VaadinTextField(Component):
         placeholder: str | None = None,
         readonly: bool | None = None,
         required: bool | None = None,
+        theme: str | None = None,
         title: str | None = None,
         value: str | None = None,
-        theme: str | None = None,
         **props: Any,
     ) -> None:
         super().__init__(
             *children,
             key=key,
             props={
+                "accessible-description-ref": accessible_description_ref,
                 "accessible-name": accessible_name,
                 "accessible-name-ref": accessible_name_ref,
                 "allowed-char-pattern": allowed_char_pattern,
@@ -2755,6 +2844,7 @@ class VaadinTextField(Component):
                 "disabled": disabled,
                 "error-message": error_message,
                 "helper-text": helper_text,
+                "inputmode": inputmode,
                 "invalid": invalid,
                 "label": label,
                 "manual-validation": manual_validation,
@@ -2765,9 +2855,9 @@ class VaadinTextField(Component):
                 "placeholder": placeholder,
                 "readonly": readonly,
                 "required": required,
+                "theme": theme,
                 "title": title,
                 "value": value,
-                "theme": theme,
             },
             **props,
         )

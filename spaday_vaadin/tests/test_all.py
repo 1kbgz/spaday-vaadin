@@ -18,7 +18,7 @@ def test_generated_components_serialize():
 def test_catalog_covers_the_curated_set():
     tags = {schema.tag for schema in package.catalog}
     assert {"vaadin-button", "vaadin-text-field", "vaadin-grid", "vaadin-date-picker", "vaadin-dialog"} <= tags
-    assert len(tags) == 20
+    assert len(tags) == 22
     # the theme variants every element takes come from a mixin in another package
     assert VaadinButton.schema is not None
     assert "theme" in {prop.name for prop in VaadinButton.schema.props}
