@@ -1,1 +1,1 @@
-import{a}from"../../../chunks/chunk-MJZPADWQ.js";export{a as SlotObserver};
+import{a}from"../../../chunks/chunk-GAAA5BKB.js";export{a as SlotObserver};

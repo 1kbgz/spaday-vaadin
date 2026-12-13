@@ -1,1 +1,1 @@
-import{a}from"../../../chunks/chunk-N4UQV2Q6.js";export{a as DialogSizeMixin};
+import{a}from"../../../chunks/chunk-L6VYS3QH.js";export{a as DialogSizeMixin};
