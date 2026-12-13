@@ -129,9 +129,9 @@ test("runs the complete component gallery in Pyodide", async ({ page }) => {
   await waitForPython(page);
   await expect(page.locator(".hero h1")).toHaveText("Component gallery");
   await expect(page.locator(".hero > p")).toContainText(
-    "not the full Vaadin component suite",
+    "ten selected Vaadin packages",
   );
-  await expect(page.locator(".hero-facts")).toContainText("20 wrapped tags");
+  await expect(page.locator(".hero-facts")).toContainText("22 wrapped tags");
   await expect(page.locator(".gallery-card")).toHaveCount(4);
   await expect(page.locator(".grid-primitives")).toBeVisible();
   await expect(
@@ -143,6 +143,12 @@ test("runs the complete component gallery in Pyodide", async ({ page }) => {
   await expect(
     page.locator(".grid-primitives vaadin-grid-tree-toggle"),
   ).toBeVisible();
+  const priority = page.locator("vaadin-select");
+  await priority.click();
+  const standard = page
+    .locator("vaadin-select-list-box vaadin-select-item")
+    .filter({ hasText: "Standard" });
+  await expect(standard).toBeVisible();
   const rendered = await renderedComponentTags(
     page,
     [
@@ -163,6 +169,8 @@ test("runs the complete component gallery in Pyodide", async ({ page }) => {
       "vaadin-grid-tree-toggle",
       "vaadin-notification",
       "vaadin-select",
+      "vaadin-select-item",
+      "vaadin-select-list-box",
       "vaadin-tab",
       "vaadin-tabs",
       "vaadin-text-field",
@@ -180,6 +188,8 @@ test("runs the complete component gallery in Pyodide", async ({ page }) => {
   );
   expect(rendered.missing).toEqual([]);
   expect(rendered.unrendered).toEqual([]);
+  await standard.click();
+  await expect(priority).toHaveJSProperty("value", "standard");
   await page.getByRole("button", { name: "Open shipment dialog" }).click();
   await expect(page.locator("#gallery-dialog")).toHaveJSProperty(
     "opened",

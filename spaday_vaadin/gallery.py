@@ -29,6 +29,8 @@ from . import (
     VaadinGridTreeToggle,
     VaadinNotification,
     VaadinSelect,
+    VaadinSelectItem,
+    VaadinSelectListBox,
     VaadinTab,
     VaadinTabs,
     VaadinTextField,
@@ -100,12 +102,18 @@ fields = _demo(
     "Fields and actions",
     "Build compact operational forms from familiar Lumo controls.",
     _snippet(
-        "VaadinButton, VaadinCheckbox, VaadinComboBox, VaadinDatePicker, VaadinSelect, VaadinTextField",
+        "VaadinButton, VaadinCheckbox, VaadinComboBox, VaadinDatePicker, VaadinSelect, VaadinSelectItem, VaadinSelectListBox, VaadinTextField",
         """
         controls = [
             VaadinTextField(label="Order reference", value="SO-1088"),
             VaadinComboBox(label="Warehouse", items=["East", "West"]),
-            VaadinSelect(label="Priority", items=[{"label": "Express", "value": "express"}]),
+            VaadinSelect(label="Priority", value="express").child_in(
+                "overlay",
+                VaadinSelectListBox(
+                    VaadinSelectItem("Standard", value="standard"),
+                    VaadinSelectItem("Express", value="express"),
+                ),
+            ),
             VaadinDatePicker(label="Ship by", value="2026-09-18"),
             VaadinCheckbox(label="Insured", checked=True),
             VaadinButton(theme="primary").text("Create shipment"),
@@ -116,10 +124,12 @@ fields = _demo(
         "div",
         VaadinTextField(label="Order reference", value="SO-1088", clear_button_visible=True),
         VaadinComboBox(label="Warehouse", items=["East", "West", "Central"], value="East"),
-        VaadinSelect(
-            label="Priority",
-            items=[{"label": "Standard", "value": "standard"}, {"label": "Express", "value": "express"}],
-            value="express",
+        VaadinSelect(label="Priority", value="express").child_in(
+            "overlay",
+            VaadinSelectListBox(
+                VaadinSelectItem("Standard", value="standard"),
+                VaadinSelectItem("Express", value="express"),
+            ),
         ),
         VaadinDatePicker(label="Ship by", value="2026-09-18"),
         element(
@@ -250,11 +260,11 @@ page = App(
                 "section",
                 element("span", class_="eyebrow").text("VAADIN · CURATED CORE"),
                 element("h1").text("Component gallery"),
-                element("p").text("Twenty typed wrappers from ten selected Vaadin packages—not the full Vaadin component suite."),
+                element("p").text("Typed wrappers from ten selected Vaadin packages."),
                 element(
                     "div",
-                    element("span").text("20 wrapped tags"),
-                    element("span").text("Vaadin 25.2.10"),
+                    element("span").text(f"{len(COMPONENT_NAMES)} wrapped tags"),
+                    element("span").text("Vaadin 25.3.9"),
                     element("span").text("Runs in Pyodide"),
                     class_="hero-facts",
                 ),
