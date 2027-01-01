@@ -1,4 +1,4 @@
-import"../../../../chunks/chunk-3VM5NN3N.js";import"../../../../chunks/chunk-OU3P532D.js";import{c as a}from"../../../../chunks/chunk-V3TG64QR.js";var o=a`
+import"../../../../chunks/chunk-CJTCDVGS.js";import"../../../../chunks/chunk-KBPQYJ6S.js";import{c as a}from"../../../../chunks/chunk-V3TG64QR.js";var i=a`
   [part='label'],
   [part='helper-text'],
   [part='error-message'] {
@@ -18,7 +18,12 @@ import"../../../../chunks/chunk-3VM5NN3N.js";import"../../../../chunks/chunk-OU3
     padding-block: var(--vaadin-padding-block-container);
     border-block: var(--vaadin-input-field-border-width, 1px) solid transparent;
   }
-`;export{o as group};
+
+  :host(:is([theme~='label-aside'], [data-form-layout-has-labels-aside])) [part='group-field'] {
+    padding-block-start: var(--vaadin-padding-block-container);
+    border-block-start: var(--vaadin-input-field-border-width, 1px) solid transparent;
+  }
+`;export{i as group};
 /*! Bundled license information:
 
 @vaadin/field-base/src/styles/group-base-styles.js:

@@ -1,0 +1,10 @@
+import{a as n,b as d}from"./chunk-IMPPLEJV.js";import{a as i,d as r,l as s}from"./chunk-TP6X65CD.js";var C=l=>class extends l{static get properties(){return{accessibleName:{type:String}}}static get observers(){return["__a11yUpdateGridSize(_flatSize, _columnTree, __emptyState)","__a11yI18nChanged(__effectiveI18n)"]}__a11yI18nChanged(){this.requestContentUpdate(),this.__a11yUpdateSorters()}__a11yGetHeaderRowCount(e){return e.filter(n).length}__a11yGetFooterRowCount(e){return e.filter(d).length}__a11yUpdateGridSize(e,t,a){if(e===void 0||t===void 0)return;let _=this.__a11yGetHeaderRowCount(t),u=this.__a11yGetFooterRowCount(t),o=(a?1:e)+_+u;this.$.table.setAttribute("aria-rowcount",o);let c=t.at(-1),h=a?1:o&&c?.length||0;this.$.table.setAttribute("aria-colcount",h),this.__a11yUpdateHeaderRows(),this.__a11yUpdateFooterRows()}__a11yUpdateHeaderRows(){this.$.header.querySelectorAll("tr:not([hidden])").forEach((e,t)=>{e.setAttribute("aria-rowindex",t+1)})}__a11yUpdateFooterRows(){let e=this._flatSize||0;this.$.footer.querySelectorAll("tr:not([hidden])").forEach((t,a)=>{t.setAttribute("aria-rowindex",this.__a11yGetHeaderRowCount(this._columnTree)+e+a+1)})}__a11yUpdateRowSelected(e,t){e.setAttribute("aria-selected",!!t),r(e,a=>{a.setAttribute("aria-selected",!!t)})}__a11yUpdateRowExpanded(e){let t=s(e);this.__isRowExpandable(e)?(e.setAttribute("aria-expanded","false"),t?.setAttribute("aria-expanded","false")):this.__isRowCollapsible(e)?(e.setAttribute("aria-expanded","true"),t?.setAttribute("aria-expanded","true")):(e.removeAttribute("aria-expanded"),t?.removeAttribute("aria-expanded"))}__a11yUpdateSorters(){Array.from(this.querySelectorAll("vaadin-grid-sorter")).forEach(e=>{e.__updateAccessibleName?.();let t=i(e);t&&t.setAttribute("aria-sort",{asc:"ascending",desc:"descending"}[String(e.direction)]||"none")})}};export{C as a};
+/*! Bundled license information:
+
+@vaadin/grid/src/vaadin-grid-a11y-mixin.js:
+  (**
+   * @license
+   * Copyright (c) 2016 - 2026 Vaadin Ltd.
+   * This program is available under Apache License Version 2.0, available at https://vaadin.com/license/
+   *)
+*/

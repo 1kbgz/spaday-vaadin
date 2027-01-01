@@ -1,1 +1,1 @@
-import{a}from"../../../../chunks/chunk-7LMHEHOW.js";import"../../../../chunks/chunk-LGCWDEPW.js";import"../../../../chunks/chunk-ED7NTN5W.js";export{a as DataProviderController};
+import{a}from"../../../../chunks/chunk-5UUD4DV3.js";import"../../../../chunks/chunk-B2FXOKLS.js";import"../../../../chunks/chunk-P5FSOTNM.js";export{a as DataProviderController};

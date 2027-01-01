@@ -1,1 +1,1 @@
-import{a}from"../../../chunks/chunk-GC3H66MW.js";import"../../../chunks/chunk-WNUNPPMR.js";import"../../../chunks/chunk-ANUCUSYW.js";import"../../../chunks/chunk-PX6QY5RE.js";import"../../../chunks/chunk-KQWYH7AL.js";export{a as RowDetailsMixin};
+import{a}from"../../../chunks/chunk-BKAM7RCU.js";export{a as RowDetailsMixin};

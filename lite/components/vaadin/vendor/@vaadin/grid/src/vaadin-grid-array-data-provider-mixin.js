@@ -1,1 +1,1 @@
-import{a}from"../../../chunks/chunk-D2SYNKRS.js";import"../../../chunks/chunk-XX373XB5.js";export{a as ArrayDataProviderMixin};
+import{a}from"../../../chunks/chunk-X6QANZLR.js";import"../../../chunks/chunk-DIHNTCIJ.js";export{a as ArrayDataProviderMixin};
